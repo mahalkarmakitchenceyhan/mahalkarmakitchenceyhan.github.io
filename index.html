@@ -4,1062 +4,1152 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mahal Karma Kitchen | Ceyhan, Adana</title>
-    <!-- Gömmeli SVG Favicon (Yeşil Dairesel Logo) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%230b3b2c'/%3E%3Ctext x='100' y='96' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='32' letter-spacing='4'%3EMAHAL%3C/text%3E%3Ctext x='100' y='124' text-anchor='middle' fill='%23e2ece7' font-family='sans-serif' font-size='13' letter-spacing='3'%3EKarma Kitchen%3C/text%3E%3Cg fill='%23ffffff'%3E%3Crect x='76' y='142' width='2.5' height='26' rx='1'/%3E%3Crect x='89' y='140' width='2.5' height='28' rx='1'/%3E%3Cpath d='M100 138 L103 138 L103 168 L100 168 Z'/%3E%3Cellipse cx='116' cy='150' rx='6' ry='10'/%3E%3Crect x='115' y='158' width='2' height='12'/%3E%3C/g%3E%3C/svg%3E">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome İkonları -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        obsidian: '#0a0a0c',
-                        charcoal: '#141418',
-                        surface: '#1b1b21',
-                        emeraldLogo: '#0b3b2c',
-                        emeraldRich: '#0e4a37',
-                        gold: {
-                            light: '#e6c685',
-                            DEFAULT: '#c5a059',
-                            dark: '#9c7934'
-                        }
-                    },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0c',
+                        anthracite: '#141418',
+                        anthraciteLight: '#1c1c22',
+                        emeraldDeep: '#123c28',
+                        emeraldAccent: '#1a5639',
+                        gold: '#d4af37',
+                        goldLight: '#e6c665',
                     }
                 }
             }
         };
     </script>
-
     <style>
-        /* İnce kaydırma çubuğu ve yumuşak geçişler */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        body {
+            background-color: #0a0a0c;
+            color: #f5f3ef;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
         }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0c;
+        .hero-ambient {
+            background:
+                radial-gradient(circle at 50% 22%, rgba(18, 60, 40, 0.36) 0%, rgba(10, 10, 12, 0) 54%),
+                radial-gradient(circle at 82% 45%, rgba(212, 175, 55, 0.08) 0%, rgba(10, 10, 12, 0) 48%);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #27272f;
+        .glass-card {
+            background: rgba(20, 20, 24, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.14);
+        }
+        .category-bar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .category-bar::-webkit-scrollbar-track {
+            background: #141418;
             border-radius: 9999px;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #c5a059;
+        .category-bar::-webkit-scrollbar-thumb {
+            background: rgba(18, 60, 40, 0.9);
+            border-radius: 9999px;
         }
     </style>
 </head>
-<body class="bg-obsidian text-gray-200 font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+<body class="bg-obsidian text-[#f5f3ef] antialiased selection:bg-emeraldDeep selection:text-white">
+    <!-- Sabit Üst Navigasyon Çubuğu -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Sol: Zümrüt Yeşili Dairesel SVG Logo + MAHAL / KARMA KİTCHEN -->
+            <a href="#ana-sayfa" class="flex items-center space-x-3 shrink-0 group">
+                <div class="w-11 h-11 rounded-full overflow-hidden ring-1 ring-gold/45 group-hover:ring-gold transition-all shadow-lg" data-mahal-logo></div>
+                <div class="leading-tight">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-[0.08em] text-white block">MAHAL</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.26em] text-gold font-semibold block">KARMA KİTCHEN</span>
+                </div>
+            </a>
 
-    <!-- Yeniden Kullanılabilir Özel SVG Logo Şablonu (Gizli Kaynak) -->
-    <svg id="mahal-svg-master" class="hidden" aria-hidden="true">
-        <defs>
-            <g id="mahal-emblem-artwork" viewBox="0 0 240 240">
-                <!-- Dış altın ince kontur ve koyu zümrüt dairesel zemin -->
-                <circle cx="120" cy="120" r="114" fill="#0b3b2c" stroke="#c5a059" stroke-opacity="0.35" stroke-width="2.5" />
-                <circle cx="120" cy="120" r="107" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+            <!-- Orta: Navigasyon Bağlantıları -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-stone-300">
+                <a href="#menu" class="hover:text-goldLight transition-colors">Menü</a>
+                <a href="#hakkimizda" class="hover:text-goldLight transition-colors">Hakkımızda</a>
+                <a href="#rezervasyon" class="hover:text-goldLight transition-colors">Rezervasyon</a>
+                <a href="#iletisim" class="hover:text-goldLight transition-colors">İletişim</a>
+            </nav>
 
-                <!-- MAHAL Ana Başlık -->
-                <text x="120" y="106" text-anchor="middle" fill="#ffffff" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="600" letter-spacing="6">MAHAL</text>
-
-                <!-- Karma Kitchen Alt Başlık -->
-                <text x="120" y="138" text-anchor="middle" fill="#e5efe9" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="400" letter-spacing="4.2">Karma Kitchen</text>
-
-                <!-- Alt Kısım Çatal / Bıçak / Kaşık Silüeti -->
-                <g fill="#ffffff" transform="translate(0, 6)">
-                    <!-- Küçük Çatal -->
-                    <rect x="85" y="158" width="2.2" height="10" rx="1" />
-                    <rect x="88.5" y="158" width="2.2" height="10" rx="1" />
-                    <rect x="92" y="158" width="2.2" height="10" rx="1" />
-                    <path d="M85 167 Q89.6 171 94.2 167 L94.2 169.5 Q89.6 173 85 169.5 Z" />
-                    <rect x="88.5" y="170" width="2.2" height="22" rx="1" />
-
-                    <!-- Büyük Çatal -->
-                    <rect x="102" y="154" width="2.4" height="13" rx="1" />
-                    <rect x="105.8" y="154" width="2.4" height="13" rx="1" />
-                    <rect x="109.6" y="154" width="2.4" height="13" rx="1" />
-                    <path d="M102 166 Q107 170.5 112 166 L112 169 Q107 173 102 169 Z" />
-                    <rect x="105.8" y="169" width="2.4" height="23" rx="1" />
-
-                    <!-- Bıçak -->
-                    <path d="M121 153 C121 153 125 156 125 168 L121 168 Z" />
-                    <rect x="121" y="168" width="2.6" height="24" rx="1.2" />
-
-                    <!-- Büyük Kaşık -->
-                    <ellipse cx="135" cy="162" rx="6.2" ry="10.5" transform="rotate(-8 135 162)" />
-                    <rect x="133.5" y="171" width="2.4" height="21" rx="1.2" />
-
-                    <!-- Küçük Kaşık -->
-                    <ellipse cx="148.5" cy="166" rx="4.8" ry="8" transform="rotate(-6 148.5 166)" />
-                    <rect x="147.3" y="173" width="2" height="19" rx="1" />
-                </g>
-            </g>
-        </defs>
-    </svg>
-
-    <!-- 1. ÜST MENÜ (NAVBAR) -->
-    <header class="fixed top-0 left-0 w-full z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Marka SVG Logosu -->
-                <a href="#ana-sayfa" class="flex items-center space-x-3 group">
-                    <svg class="w-11 h-11 rounded-full shadow-lg group-hover:scale-105 transition-transform shrink-0" viewBox="0 0 240 240" role="img" aria-label="Mahal Karma Kitchen Logosu">
-                        <use href="#mahal-emblem-artwork"></use>
-                    </svg>
-                    <div class="flex flex-col">
-                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white uppercase leading-none">Mahal</span>
-                        <span class="text-[10px] tracking-[0.28em] text-gold uppercase mt-1">Karma Kitchen</span>
-                    </div>
+            <!-- Sağ: Yeşil Konum İkonu, Telefon Hapı, Sepet 0 ve Altın MASA AYIRT Butonu -->
+            <div class="flex items-center space-x-2 sm:space-x-2.5">
+                <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan%2FAdana" target="_blank" rel="noopener noreferrer" aria-label="Konumu Google Haritalar'da Aç" title="Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emeraldDeep hover:bg-emeraldAccent border border-emerald-400/35 text-emerald-200 hover:text-white flex items-center justify-center transition-all shadow">
+                    <i class="fas fa-map-marker-alt text-xs sm:text-sm"></i>
                 </a>
 
-                <!-- Masaüstü Navigasyon -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-gray-300">
-                    <a href="#menu" class="hover:text-gold transition-colors">Menü</a>
-                    <a href="#hakkimizda" class="hover:text-gold transition-colors">Hakkımızda</a>
-                    <a href="#rezervasyon" class="hover:text-gold transition-colors">Rezervasyon</a>
-                    <a href="#iletisim" class="hover:text-gold transition-colors">İletişim</a>
-                </nav>
+                <a href="tel:+905016610153" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-full bg-anthracite hover:bg-anthraciteLight border border-white/10 text-xs font-semibold text-goldLight transition-colors">
+                    <i class="fas fa-phone-alt mr-2 text-[11px] text-gold"></i>0501 661 01 53
+                </a>
 
-                <!-- Sağ Aksiyonlar: Konum İkonu, Telefon, Sepet, Masa Ayırt -->
-                <div class="flex items-center space-x-2 sm:space-x-3">
-                    <!-- Direkt Google Haritalar Konum İkonu -->
-                    <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan/Adana"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana — Konumu Aç"
-                       aria-label="Konumu Google Haritalar'da Aç"
-                       class="w-10 h-10 rounded-full bg-emeraldRich/80 hover:bg-emeraldLogo border border-emerald-400/30 hover:border-gold text-emerald-200 hover:text-gold flex items-center justify-center transition-all">
-                        <i class="fas fa-location-dot"></i>
-                    </a>
+                <button type="button" id="open-cart-btn" class="inline-flex items-center px-3.5 py-2 rounded-full bg-anthracite hover:bg-anthraciteLight border border-white/15 text-xs font-semibold text-white transition-all">
+                    <i class="fas fa-shopping-bag text-gold mr-1.5"></i>
+                    <span>Sepet</span>
+                    <span id="cart-count-badge" class="ml-2 w-5 h-5 rounded-full bg-gold text-obsidian text-[11px] font-bold inline-flex items-center justify-center">0</span>
+                </button>
 
-                    <!-- Telefon Bağlantısı -->
-                    <a href="tel:+905016610153"
-                       title="0501 661 01 53"
-                       class="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-charcoal hover:bg-surface border border-white/10 hover:border-gold/50 text-xs font-semibold text-gold transition-all">
-                        <i class="fas fa-phone-alt text-[11px]"></i>
-                        <span>0501 661 01 53</span>
-                    </a>
+                <a href="#rezervasyon" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-gold hover:bg-goldLight text-obsidian font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                    MASA AYIRT
+                </a>
 
-                    <!-- Sepet Butonu -->
-                    <button type="button"
-                            id="open-cart-btn"
-                            aria-label="Sipariş Sepetini Aç"
-                            class="relative inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-charcoal hover:bg-surface border border-gold/40 text-xs font-semibold text-white hover:text-gold transition-all">
-                        <i class="fas fa-shopping-bag text-gold"></i>
-                        <span class="hidden lg:inline">Sepet</span>
-                        <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-gold text-obsidian text-[11px] font-bold min-w-[20px] text-center">0</span>
-                    </button>
-
-                    <!-- Masa Ayırt CTA -->
-                    <a href="#rezervasyon"
-                       class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all">
-                        Masa Ayırt
-                    </a>
-
-                    <!-- Mobil Menü Butonu -->
-                    <button type="button"
-                            id="mobile-menu-toggle"
-                            aria-label="Menüyü Aç veya Kapat"
-                            class="md:hidden w-10 h-10 rounded-full bg-charcoal border border-white/10 text-gray-200 hover:text-gold flex items-center justify-center">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
+                <button type="button" id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2 rounded-xl bg-anthracite border border-white/10 text-goldLight">
+                    <i id="mobile-menu-icon" class="fas fa-bars text-base"></i>
+                </button>
             </div>
         </div>
 
         <!-- Mobil Açılır Menü -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden bg-charcoal border-b border-white/10 px-4 py-4 space-y-2 text-sm">
-            <a href="#menu" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-surface text-gray-200 hover:text-gold">Menü</a>
-            <a href="#hakkimizda" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-surface text-gray-200 hover:text-gold">Hakkımızda</a>
-            <a href="#rezervasyon" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-surface text-gray-200 hover:text-gold">Rezervasyon</a>
-            <a href="#iletisim" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-surface text-gray-200 hover:text-gold">İletişim</a>
-            <div class="pt-2 flex gap-2">
-                <a href="tel:+905016610153" class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian border border-gold/40 text-gold text-center text-xs font-semibold">
-                    <i class="fas fa-phone-alt mr-1.5"></i> 0501 661 01 53
+        <div id="mobile-drawer" class="hidden lg:hidden bg-anthracite border-b border-white/10 px-4 py-4 space-y-2 text-sm">
+            <a href="#menu" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-anthraciteLight text-stone-200">Menü</a>
+            <a href="#hakkimizda" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-anthraciteLight text-stone-200">Hakkımızda</a>
+            <a href="#rezervasyon" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-anthraciteLight text-stone-200">Rezervasyon</a>
+            <a href="#iletisim" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-anthraciteLight text-stone-200">İletişim</a>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                <a href="tel:+905016610153" class="inline-flex items-center py-2 text-goldLight font-semibold">
+                    <i class="fas fa-phone-alt mr-2 text-gold"></i>0501 661 01 53
                 </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan/Adana"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="py-2.5 px-4 rounded-xl bg-emeraldLogo border border-emerald-400/30 text-emerald-200 text-xs font-semibold flex items-center justify-center">
-                    <i class="fas fa-location-dot mr-1.5"></i> Konum
+                <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan%2FAdana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center py-2 text-emerald-300 font-semibold">
+                    <i class="fas fa-map-marker-alt mr-1.5"></i>Haritada Aç
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- 2. HERO BÖLÜMÜ (SVG LOGO ODAKLI) -->
-    <section id="ana-sayfa" class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 overflow-hidden">
-        <!-- Arka Plan Işık Efektleri -->
-        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-emeraldRich/25 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute top-28 right-10 w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
-
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Büyük Dairesel SVG Logo -->
-            <div class="mx-auto mb-7 w-40 h-40 sm:w-48 sm:h-48 rounded-full shadow-[0_0_50px_rgba(11,59,44,0.65)] ring-1 ring-gold/30">
-                <svg class="w-full h-full rounded-full" viewBox="0 0 240 240" role="img" aria-label="Mahal Karma Kitchen Dairesel Amblemi">
-                    <use href="#mahal-emblem-artwork"></use>
-                </svg>
+    <!-- Hero Bölümü (Ortalanmış Lüks Yerleşim) -->
+    <section id="ana-sayfa" class="hero-ambient relative pt-32 pb-24 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-white/5">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+            <!-- Büyük Dairesel Zümrüt Yeşili SVG Logo -->
+            <div class="p-1.5 rounded-full border border-gold/35 bg-emeraldDeep/20 shadow-[0_0_55px_rgba(18,60,40,0.65)] mb-7">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden" data-mahal-logo></div>
             </div>
 
             <!-- Konum Rozeti -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan/Adana"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emeraldLogo/80 hover:bg-emeraldRich border border-gold/40 text-xs font-medium tracking-[0.18em] text-gold-light uppercase mb-5 transition-colors">
-                <i class="fas fa-location-dot text-emerald-300"></i>
-                <span>Namık Kemal • Ceyhan / Adana</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan%2FAdana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-1.5 rounded-full bg-emeraldDeep/65 hover:bg-emeraldDeep border border-gold/30 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-goldLight transition-colors mb-6">
+                <i class="fas fa-map-marker-alt text-emerald-300 mr-2"></i>NAMIK KEMAL • CEYHAN / ADANA
             </a>
 
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-5">
-                Mahal Karma Kitchen <br>
-                <span class="italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark">
-                    Modern & Zengin Mutfak Seçkisi
-                </span>
+            <!-- Ana Başlık ve İtalik Alt Başlık -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-bold text-white leading-[1.08] tracking-tight">
+                Mahal Karma Kitchen
             </h1>
-
-            <p class="max-w-2xl mx-auto text-sm sm:text-lg text-gray-300 font-light leading-relaxed mb-9">
-                Özel soslu şinitzeller, bowllar, tacolar, box menüler, wrapler, makarna kombinasyonları, el yapımı Kayseri mantısı ve imza burgerler şimdi tek menüde.
+            <p class="font-serif italic text-3xl sm:text-5xl lg:text-[52px] font-medium text-gold mt-1 sm:mt-2 leading-tight">
+                Modern &amp; Zengin Mutfak Seçkisi
             </p>
 
-            <!-- Ana CTA Butonları -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-                <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-bold text-xs sm:text-sm uppercase tracking-wider hover:shadow-[0_0_28px_rgba(197,160,89,0.45)] transition-all">
-                    <i class="fas fa-utensils mr-2"></i> Menüyü İncele
+            <!-- Açıklama Metni -->
+            <p class="text-stone-300/90 text-sm sm:text-base max-w-2xl leading-relaxed mt-6">
+                Özel soslu şnitzeller, bowllar, tacolar, box menüler, wrapler, makarna kombinasyonları, el yapımı Kayseri mantısı ve imza burgerler şimdi tek menüde.
+            </p>
+
+            <!-- 3 Aksiyon Butonu -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mt-9">
+                <a href="#menu" class="inline-flex items-center px-6 py-3.5 rounded-full bg-gold hover:bg-goldLight text-obsidian font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+                    <i class="fas fa-utensils mr-2"></i>MENÜYÜ İNCELE
                 </a>
-                <a href="#rezervasyon" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emeraldLogo/80 hover:bg-emeraldRich text-white border border-gold/45 hover:border-gold font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
-                    <i class="far fa-calendar-check mr-2 text-gold"></i> Masa Ayırt
+                <a href="#rezervasyon" class="inline-flex items-center px-6 py-3.5 rounded-full bg-emeraldDeep hover:bg-emeraldAccent border border-emerald-400/35 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+                    <i class="far fa-calendar-check mr-2 text-emerald-300"></i>MASA AYIRT
                 </a>
-                <a href="tel:+905016610153" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-charcoal hover:bg-surface text-gold border border-white/10 hover:border-gold/40 font-semibold text-xs sm:text-sm transition-all">
-                    <i class="fas fa-phone-alt mr-2"></i> 0501 661 01 53
+                <a href="tel:+905016610153" class="inline-flex items-center px-6 py-3.5 rounded-full bg-anthracite hover:bg-anthraciteLight border border-white/15 text-goldLight font-bold text-xs uppercase tracking-wider transition-all">
+                    <i class="fas fa-phone-alt mr-2 text-gold"></i>0501 661 01 53
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 3. İNTERAKTİF MENÜ (13 KATEGORİ, ARAMA, İNDİRİMLİ FİYAT & SEPETE EKLE) -->
-    <section id="menu" class="py-16 sm:py-24 bg-charcoal border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Güncel Menü</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">
-                    Tüm Lezzetler <span class="text-gold italic font-normal">Tek Ekranda</span>
-                </h2>
-                <p class="text-gray-400 text-sm sm:text-base font-light">
-                    Kategori seçin veya ürün/malzeme arayın; dilediğiniz ürünleri sepete ekleyip WhatsApp üzerinden sipariş oluşturun.
+    <!-- Güncel Menü Bölümü (Eksiksiz 13 Kategori, Açılışta Anında Görünür) -->
+    <section id="menu" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">GÜNCEL MENÜ</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Tüm Lezzetlerimiz</h2>
+                <p class="text-stone-400 text-sm mt-2">
+                    13 kategorideki tüm ürünlerimizi inceleyebilir, kategoriye göre filtreleyebilir ve sepete ekleyerek WhatsApp üzerinden kolayca sipariş verebilirsiniz.
                 </p>
             </div>
 
-            <!-- Arama Kutusu -->
-            <div class="max-w-xl mx-auto mb-7">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold">
-                        <i class="fas fa-search"></i>
+            <!-- Arama ve Kategori Kontrol Çubuğu -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
+                <div class="relative flex-1 max-w-md">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    <input type="text" id="menu-search-input" placeholder="Menüde ürün veya içerik ara..." aria-label="Menüde ürün ara" class="w-full pl-11 pr-10 py-3 rounded-2xl bg-anthracite border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold">
+                    <button type="button" id="clear-search-btn" title="Aramayı Temizle" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-3 text-xs sm:text-sm">
+                    <span class="text-stone-300">
+                        Seçili: <strong id="active-category-text" class="text-goldLight">Tümü</strong> (<span id="visible-items-count" class="text-emerald-300 font-semibold">0</span> Ürün)
                     </span>
-                    <input type="text"
-                           id="menu-search-input"
-                           placeholder="Ürün veya içerik ara (örn: Schnitzel, Bowl, Taco, Mantı, Burger)..."
-                           class="w-full pl-11 pr-10 py-3.5 rounded-full bg-obsidian border border-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold transition-colors">
-                    <button type="button" id="menu-search-clear" aria-label="Aramayı Temizle" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gold">
-                        <i class="fas fa-times"></i>
+                    <button type="button" id="reset-filters-btn" class="px-3.5 py-2 rounded-xl bg-emeraldDeep/70 hover:bg-emeraldDeep border border-emerald-400/30 text-xs font-semibold text-white transition-colors">
+                        Tümünü Göster
                     </button>
                 </div>
             </div>
 
-            <!-- Kategori Sekmeleri -->
-            <div id="category-tabs" class="flex flex-wrap justify-center gap-2 mb-10">
-                <!-- JS ile oluşturulur -->
-            </div>
+            <!-- Kategori Filtre Butonları -->
+            <div id="category-buttons" class="category-bar flex items-center gap-2 overflow-x-auto pb-3 mb-8"></div>
 
-            <!-- Aktif Kategori Başlık Barı -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 border-b border-white/10">
-                <h3 id="active-category-title" class="font-serif text-2xl sm:text-3xl font-bold text-white">Tüm Ürünler</h3>
-                <div class="flex items-center gap-3">
-                    <span id="visible-items-count" class="px-3.5 py-1 rounded-full bg-emeraldLogo/80 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">0 Ürün</span>
-                    <button type="button" id="open-cart-inline-btn" class="px-4 py-1.5 rounded-full bg-gold/15 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs font-semibold transition-colors">
-                        <i class="fas fa-shopping-bag mr-1.5"></i> Sepeti Gör (<span id="inline-cart-count">0</span>)
-                    </button>
-                </div>
-            </div>
+            <!-- Kategori ve Ürün Kartları -->
+            <div id="menu-categories-container" class="space-y-12"></div>
 
-            <!-- Ürün Kartları Izgarası -->
-            <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- JS ile oluşturulur -->
-            </div>
-
-            <!-- Sonuç Yoksa -->
-            <div id="menu-no-results" class="hidden text-center py-14 px-4 rounded-2xl bg-obsidian border border-white/10">
-                <i class="fas fa-utensils text-3xl text-gold/50 mb-3"></i>
-                <p class="font-serif text-2xl text-white">Eşleşen ürün bulunamadı</p>
-                <p class="text-sm text-gray-400 mt-1">Arama kelimesini değiştirebilir veya tüm menüye dönebilirsiniz.</p>
-                <button type="button" id="reset-all-filters" class="mt-4 px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs uppercase tracking-wider">
+            <!-- Arama Sonucu Bulunamadı Kutusu -->
+            <div id="menu-empty-state" class="hidden glass-card rounded-3xl p-10 text-center space-y-4">
+                <i class="fas fa-search text-3xl text-gold"></i>
+                <h3 class="font-serif text-2xl font-bold text-white">Aramanızla Eşleşen Ürün Bulunamadı</h3>
+                <p class="text-sm text-stone-400">Farklı bir kelime deneyin veya tüm menü kategorilerini yeniden görüntüleyin.</p>
+                <button type="button" id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs uppercase tracking-wider">
                     Tüm Kategorileri Göster
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- 4. HAKKIMIZDA BÖLÜMÜ (SVG LOGO & KONSEPT) -->
-    <section id="hakkimizda" class="py-16 sm:py-24 bg-obsidian">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Sol Zümrüt & Altın Logo Vitrini -->
-                <div class="lg:col-span-5">
-                    <div class="rounded-3xl bg-gradient-to-b from-emeraldLogo via-charcoal to-obsidian border border-gold/30 p-8 sm:p-10 text-center shadow-2xl">
-                        <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full shadow-[0_0_45px_rgba(197,160,89,0.18)] mb-6">
-                            <svg class="w-full h-full rounded-full" viewBox="0 0 240 240" role="img" aria-label="Mahal Karma Kitchen Logosu">
-                                <use href="#mahal-emblem-artwork"></use>
-                            </svg>
-                        </div>
-                        <p class="font-serif text-2xl font-bold text-white">Mahal Karma Kitchen</p>
-                        <p class="text-xs tracking-[0.25em] text-gold uppercase mt-1">Namık Kemal • Ceyhan / Adana</p>
-                    </div>
+    <!-- Hakkımızda Bölümü -->
+    <section id="hakkimizda" class="py-20 px-4 sm:px-6 lg:px-8 bg-anthracite/65 border-y border-white/5">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-4 flex justify-center">
+                <div class="p-1.5 rounded-full border border-gold/30 bg-emeraldDeep/20 shadow-2xl">
+                    <div class="w-40 h-40 rounded-full overflow-hidden" data-mahal-logo></div>
                 </div>
-
-                <!-- Sağ Metin ve Avantajlar -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center space-x-3">
-                        <span class="h-[1px] w-10 bg-gold"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Hakkımızda</span>
+            </div>
+            <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
+                <span class="text-xs uppercase tracking-[0.26em] text-gold font-semibold">HAKKIMIZDA</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">Ceyhan'da Modern Mutfak Deneyimi</h2>
+                <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    Mahal Karma Kitchen, Namık Kemal Mahallesi'nde taze malzemeler ve imza soslarla hazırlanan zengin menüsüyle misafirlerini ağırlıyor. Şnitzel çeşitlerinden doyurucu bowllara, el yapımı Kayseri mantısından özel soslu makarnalara kadar her tabak özenle hazırlanır.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 text-left">
+                    <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+                        <p class="font-serif text-2xl font-bold text-goldLight">13 Kategori</p>
+                        <p class="text-xs text-stone-400 mt-1">Zengin ve güncel mutfak seçkisi</p>
                     </div>
-
-                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
-                        Farklı Tatların <span class="text-gold italic font-normal">Uyumlu Buluşması</span>
-                    </h2>
-
-                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed font-light">
-                        <strong>Mahal Karma Kitchen</strong>, Ceyhan Namık Kemal Mahallesi'nde zengin ve özenli menüsüyle misafirlerini ağırlıyor. Tereyağlı basmati pilav, havuç tarator ve özel soslu salata ile sunulan Mahal Special şinitzel ve tavuk tabaklarından bowllara, tacolardan el yapımı Kayseri mantısına kadar geniş bir yelpaze sunuyoruz.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
-                            <i class="fas fa-crown text-gold text-lg mb-2"></i>
-                            <h4 class="font-serif text-lg font-bold text-white">Özel Soslar</h4>
-                            <p class="text-xs text-gray-400 mt-1">Dynamit, köri, sweet chili, trüf, chipotle ve barbekü reçeteleri</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
-                            <i class="fas fa-layer-group text-emerald-400 text-lg mb-2"></i>
-                            <h4 class="font-serif text-lg font-bold text-white">13 Zengin Kategori</h4>
-                            <p class="text-xs text-gray-400 mt-1">Special, bowl, taco, box, wrap, makarna, mantı, burger ve salatalar</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-charcoal border border-white/10">
-                            <i class="fas fa-clock text-gold text-lg mb-2"></i>
-                            <h4 class="font-serif text-lg font-bold text-white">Her Gün Açık</h4>
-                            <p class="text-xs text-gray-400 mt-1">10:00 – 00:00 saatleri arasında hizmetinizdeyiz</p>
-                        </div>
+                    <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+                        <p class="font-serif text-2xl font-bold text-emerald-300">WhatsApp Hattı</p>
+                        <p class="text-xs text-stone-400 mt-1">0501 661 01 53 üzerinden hızlı sipariş &amp; masa</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10">
+                        <p class="font-serif text-2xl font-bold text-goldLight">10:00 – 00:00</p>
+                        <p class="text-xs text-stone-400 mt-1">Haftanın her günü açık</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. MASA REZERVASYONU & 6. İLETİŞİM / KONUM -->
-    <section id="rezervasyon" class="py-16 sm:py-24 bg-charcoal border-t border-white/10">
-        <div id="iletisim" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Masa Rezervasyonu Bölümü (WhatsApp Entegreli) -->
+    <section id="rezervasyon" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.26em] text-gold font-semibold">REZERVASYON</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Masa Rezervasyonu</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-2">
+                    Formu doldurup gönderdiğinizde rezervasyon bilgileriniz hazır mesaj olarak doğrudan <strong>0501 661 01 53</strong> WhatsApp hattına iletilir.
+                </p>
+            </div>
 
-                <!-- Sol İletişim & Direkt Konum Kartları -->
-                <div class="lg:col-span-5 space-y-5">
-                    <div>
-                        <span class="text-xs font-semibold tracking-[0.25em] text-gold uppercase">İletişim & Konum</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">
-                            Bize Ulaşın veya <span class="text-gold italic font-normal">Masa Ayırtın</span>
-                        </h2>
-                        <p class="text-sm text-gray-400 font-light">
-                            Konum ikonuna tıklayarak doğrudan Google Haritalar yol tarifini açabilir veya telefon hattımızdan bize ulaşabilirsiniz.
-                        </p>
-                    </div>
-
-                    <!-- Adres & Direkt Konum İkonu -->
-                    <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan/Adana"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="group flex items-start space-x-4 p-5 rounded-2xl bg-emeraldLogo/65 hover:bg-emeraldLogo border border-emerald-400/30 hover:border-gold transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-400/15 border border-emerald-300/30 group-hover:bg-gold group-hover:text-obsidian text-emerald-300 flex items-center justify-center shrink-0 transition-colors">
-                            <i class="fas fa-location-dot text-xl"></i>
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <!-- Gönderim Onay & Önizleme Kutusu -->
+                <div id="reservation-success-card" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-emeraldDeep/65 border border-emerald-400/40 text-emerald-100">
+                    <div class="flex items-start space-x-3.5">
+                        <div class="w-10 h-10 rounded-full bg-emerald-400/20 text-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fab fa-whatsapp text-xl"></i>
                         </div>
-                        <div>
-                            <h3 class="font-serif text-lg font-bold text-white group-hover:text-gold transition-colors">Konum (Haritada Aç)</h3>
-                            <p class="text-sm text-gray-200 mt-1">Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana</p>
-                            <span class="inline-flex items-center text-xs font-semibold text-emerald-300 group-hover:text-gold mt-2">
-                                Google Haritalar'da Git <i class="fas fa-arrow-up-right-from-square ml-1.5 text-[11px]"></i>
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Telefon -->
-                    <div class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-3">
-                        <div class="flex items-center space-x-4">
-                            <a href="tel:+905016610153" aria-label="0501 661 01 53 Numarasını Ara" class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 hover:bg-gold text-gold hover:text-obsidian flex items-center justify-center shrink-0 transition-colors">
-                                <i class="fas fa-phone-alt text-lg"></i>
-                            </a>
-                            <div>
-                                <h3 class="font-serif text-lg font-bold text-white">Telefon</h3>
-                                <a href="tel:+905016610153" class="text-base font-bold text-gold hover:text-gold-light transition-colors">
-                                    0501 661 01 53
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-serif text-2xl font-bold text-white">WhatsApp Rezervasyon Mesajınız Hazır</h3>
+                            <p id="reservation-confirm-summary" class="text-xs sm:text-sm text-emerald-100/90 mt-1 leading-relaxed"></p>
+                            <pre id="reservation-message-preview" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/10 text-xs text-stone-200 whitespace-pre-wrap font-sans"></pre>
+                            <div class="mt-4 flex flex-wrap gap-2.5">
+                                <a id="reopen-wa-reservation-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 rounded-full bg-emeraldAccent hover:bg-emeraldDeep text-white text-xs font-bold transition-colors">
+                                    <i class="fab fa-whatsapp mr-2 text-sm"></i>WhatsApp'ı Tekrar Aç
                                 </a>
+                                <button type="button" id="reset-reservation-form-btn" class="px-4 py-2.5 rounded-full bg-anthracite hover:bg-obsidian border border-white/15 text-xs font-semibold text-stone-200 transition-colors">
+                                    Yeni Rezervasyon
+                                </button>
                             </div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
-                            <a href="tel:+905016610153" class="py-2.5 px-3 rounded-xl bg-charcoal hover:bg-gold text-gray-200 hover:text-obsidian text-xs font-semibold text-center transition-colors">
-                                <i class="fas fa-phone-alt mr-1.5"></i> Hemen Ara
-                            </a>
-                            <a href="https://wa.me/905016610153" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emeraldLogo hover:bg-emeraldRich text-emerald-200 text-xs font-semibold text-center transition-colors">
-                                <i class="fab fa-whatsapp mr-1.5"></i> WhatsApp
-                            </a>
-                        </div>
                     </div>
+                </div>
 
-                    <!-- Çalışma Saatleri -->
-                    <div class="flex items-start space-x-4 p-5 rounded-2xl bg-obsidian border border-white/10">
-                        <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 text-gold flex items-center justify-center shrink-0">
-                            <i class="far fa-clock text-lg"></i>
+                <!-- Hata Bildirimi -->
+                <div id="reservation-error-alert" class="hidden mb-5 p-4 rounded-2xl bg-red-950/75 border border-red-400/40 text-red-200 text-xs sm:text-sm flex items-center">
+                    <i class="fas fa-exclamation-circle mr-2.5 text-red-300 shrink-0"></i>
+                    <span id="reservation-error-message"></span>
+                </div>
+
+                <form id="reservation-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="res-fullname" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Ad Soyad *</label>
+                            <input type="text" id="res-fullname" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold">
                         </div>
                         <div>
-                            <h3 class="font-serif text-lg font-bold text-white">Çalışma Saatleri</h3>
-                            <p class="text-sm text-gray-300 mt-1">Her Gün: 10:00 – 00:00</p>
+                            <label for="res-phone" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Telefon *</label>
+                            <input type="tel" id="res-phone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold">
                         </div>
                     </div>
-                </div>
 
-                <!-- Sağ Masa Rezervasyon Formu -->
-                <div class="lg:col-span-7">
-                    <div class="bg-obsidian p-6 sm:p-9 rounded-3xl border border-gold/30 shadow-2xl">
-                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-1">Masa Rezervasyonu</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 mb-6">Tarih, saat ve kişi sayısını seçerek rezervasyon talebinizi oluşturun.</p>
-
-                        <!-- Onay Kartı -->
-                        <div id="res-confirmation-card" class="hidden mb-6 p-5 rounded-2xl bg-emeraldLogo/70 border border-emerald-400/40 text-emerald-100">
-                            <div class="flex items-start space-x-3">
-                                <div class="w-9 h-9 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
-                                    <i class="fas fa-check"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-serif text-xl font-bold text-white">Rezervasyon Talebiniz Alındı</h4>
-                                    <p id="res-confirmation-text" class="text-sm text-emerald-100/90 mt-1 leading-relaxed"></p>
-                                    <button type="button" id="res-reset-btn" class="mt-3 px-4 py-2 rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 text-xs font-semibold text-white transition-colors">
-                                        Yeni Rezervasyon Yap
-                                    </button>
-                                </div>
-                            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div>
+                            <label for="res-date" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Tarih *</label>
+                            <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
                         </div>
-
-                        <!-- Hata Uyarısı -->
-                        <div id="res-error-box" class="hidden mb-5 p-3.5 rounded-xl bg-red-950/80 border border-red-500/40 text-red-200 text-xs sm:text-sm flex items-center space-x-2.5">
-                            <i class="fas fa-exclamation-circle text-red-400 shrink-0"></i>
-                            <span id="res-error-msg">Lütfen zorunlu alanları doldurun.</span>
+                        <div>
+                            <label for="res-time" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Saat *</label>
+                            <select id="res-time" required class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="10:30">10:30</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="19:00" selected>19:00</option>
+                                <option value="20:30">20:30</option>
+                                <option value="22:00">22:00</option>
+                                <option value="23:00">23:00</option>
+                            </select>
                         </div>
-
-                        <form id="table-reservation-form" class="space-y-4" novalidate>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="guest-name" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Ad Soyad *</label>
-                                    <input type="text" id="guest-name" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold">
-                                </div>
-                                <div>
-                                    <label for="guest-phone" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Telefon *</label>
-                                    <input type="tel" id="guest-phone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label for="guest-date" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Tarih *</label>
-                                    <input type="date" id="guest-date" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-gold [color-scheme:dark]">
-                                </div>
-                                <div>
-                                    <label for="guest-time" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Saat *</label>
-                                    <select id="guest-time" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-gold">
-                                        <option value="">Seçiniz</option>
-                                        <option value="11:00">11:00</option>
-                                        <option value="12:30">12:30</option>
-                                        <option value="14:00">14:00</option>
-                                        <option value="16:00">16:00</option>
-                                        <option value="18:00">18:00</option>
-                                        <option value="19:30">19:30</option>
-                                        <option value="21:00">21:00</option>
-                                        <option value="22:00">22:00</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="guest-count" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Kişi Sayısı *</label>
-                                    <select id="guest-count" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white text-sm focus:outline-none focus:border-gold">
-                                        <option value="2 Kişi">2 Kişi</option>
-                                        <option value="1 Kişi">1 Kişi</option>
-                                        <option value="3 Kişi">3 Kişi</option>
-                                        <option value="4 Kişi">4 Kişi</option>
-                                        <option value="5 Kişi">5 Kişi</option>
-                                        <option value="6 Kişi">6 Kişi</option>
-                                        <option value="8+ Kişi">8+ Kişi</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="guest-note" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Not (İsteğe Bağlı)</label>
-                                <textarea id="guest-note" rows="2" placeholder="Masa tercihi veya özel notunuz..." class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gold"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-bold text-xs sm:text-sm uppercase tracking-wider hover:shadow-[0_0_24px_rgba(197,160,89,0.4)] transition-all">
-                                <i class="fas fa-calendar-check mr-2"></i> Rezervasyonu Gönder
-                            </button>
-                        </form>
+                        <div>
+                            <label for="res-guests" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Kişi Sayısı *</label>
+                            <select id="res-guests" class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="1 Kişi">1 Kişi</option>
+                                <option value="2 Kişi" selected>2 Kişi</option>
+                                <option value="3 Kişi">3 Kişi</option>
+                                <option value="4 Kişi">4 Kişi</option>
+                                <option value="5 Kişi">5 Kişi</option>
+                                <option value="6 Kişi">6 Kişi</option>
+                                <option value="7+ Kişi">7+ Kişi</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
 
+                    <div>
+                        <label for="res-notes" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Not (İsteğe Bağlı)</label>
+                        <textarea id="res-notes" rows="3" placeholder="Özel masa tercihiniz veya notunuz..." class="w-full px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-gold hover:bg-goldLight text-obsidian font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2 text-base"></i>WhatsApp ile Rezervasyon Gönder
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-obsidian border-t border-white/10 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-3">
-                <svg class="w-10 h-10 rounded-full shrink-0" viewBox="0 0 240 240" role="img" aria-label="Mahal Karma Kitchen Logosu">
-                    <use href="#mahal-emblem-artwork"></use>
-                </svg>
-                <div>
-                    <p class="font-serif text-lg font-bold text-white">Mahal Karma Kitchen</p>
-                    <p class="text-xs text-gray-400">Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana</p>
+    <!-- İletişim ve Alt Bilgi (Footer) -->
+    <footer id="iletisim" class="pt-16 pb-10 px-4 sm:px-6 lg:px-8 bg-anthracite/80 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-white/10">
+            <!-- Marka ve Dairesel Yeşil Logo -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-14 h-14 rounded-full overflow-hidden ring-1 ring-gold/45 shadow-lg" data-mahal-logo></div>
+                    <div>
+                        <p class="font-serif text-2xl font-bold text-white tracking-wide">MAHAL</p>
+                        <p class="text-[10px] uppercase tracking-[0.26em] text-gold font-semibold">KARMA KİTCHEN</p>
+                    </div>
                 </div>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                    Ceyhan, Adana'da özel soslu tabaklar, doyurucu menüler ve samimi atmosfer.
+                </p>
             </div>
 
-            <div class="flex items-center space-x-3">
-                <a href="tel:+905016610153" class="px-4 py-2 rounded-full bg-charcoal hover:bg-surface border border-white/10 text-xs font-semibold text-gold transition-colors">
-                    <i class="fas fa-phone-alt mr-1.5"></i> 0501 661 01 53
+            <!-- Telefon ve Google Haritalar Konum Bağlantısı -->
+            <div class="space-y-3">
+                <h3 class="font-serif text-xl font-bold text-white">İletişim &amp; Konum</h3>
+                <a href="tel:+905016610153" class="flex items-center text-sm text-stone-200 hover:text-goldLight transition-colors py-1">
+                    <span class="w-9 h-9 rounded-full bg-obsidian border border-gold/25 flex items-center justify-center mr-3 text-gold">
+                        <i class="fas fa-phone-alt text-xs"></i>
+                    </span>
+                    <span class="font-semibold">0501 661 01 53</span>
                 </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan/Adana"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Konumu Google Haritalar'da Aç"
-                   class="w-10 h-10 rounded-full bg-emeraldLogo hover:bg-emeraldRich border border-emerald-400/30 hover:border-gold text-emerald-200 hover:text-gold flex items-center justify-center transition-colors">
-                    <i class="fas fa-location-dot"></i>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Mahal+Karma+Kitchen,+Nam%C4%B1k+Kemal,+01950+Ceyhan%2FAdana" target="_blank" rel="noopener noreferrer" aria-label="Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana konumunu Google Haritalar'da aç" class="flex items-center p-3 rounded-2xl bg-emeraldDeep/45 hover:bg-emeraldDeep/75 border border-emerald-400/30 transition-all group">
+                    <span class="w-10 h-10 rounded-full bg-emeraldDeep group-hover:bg-emeraldAccent border border-emerald-400/35 flex items-center justify-center mr-3 shrink-0 text-emerald-200">
+                        <i class="fas fa-map-marker-alt text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">Google Haritalar'da Aç</span>
+                        <span class="text-xs sm:text-sm text-white block truncate">Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana</span>
+                    </div>
                 </a>
             </div>
+
+            <!-- Çalışma Saatleri ve Hızlı WhatsApp -->
+            <div class="space-y-3">
+                <h3 class="font-serif text-xl font-bold text-white">Çalışma Saatleri</h3>
+                <p class="text-sm text-stone-300 flex items-center">
+                    <i class="far fa-clock mr-2.5 text-gold"></i>
+                    <span>Her Gün: <strong>10:00 – 00:00</strong></span>
+                </p>
+                <a href="https://wa.me/905016610153" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 rounded-full bg-emeraldDeep hover:bg-emeraldAccent border border-emerald-400/30 text-xs font-bold text-white transition-colors">
+                    <i class="fab fa-whatsapp mr-2 text-sm text-emerald-300"></i>WhatsApp İletişim Hattı
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+            <p>© <span id="footer-year">2026</span> Mahal Karma Kitchen — Tüm Hakları Saklıdır.</p>
+            <p>Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana • 0501 661 01 53</p>
         </div>
     </footer>
 
-    <!-- SİPARİŞ SEPETİ ÇEKMECESİ (WHATSAPP SİPARİŞ + ÖDEME TERCİHİ) -->
-    <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-        <aside id="cart-drawer" class="w-full max-w-md bg-charcoal h-full border-l border-gold/30 flex flex-col justify-between shadow-2xl">
-            <!-- Üst Başlık -->
-            <div class="p-5 border-b border-white/10 flex items-center justify-between">
-                <div class="flex items-center space-x-2.5">
-                    <i class="fas fa-shopping-bag text-gold text-lg"></i>
-                    <h3 class="font-serif text-2xl font-bold text-white">Sipariş Sepeti</h3>
+    <!-- Sağdan Açılan Sipariş Sepeti Çekmecesi -->
+    <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+    <aside id="cart-drawer" aria-label="Sipariş Sepeti" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-anthracite border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <i class="fas fa-shopping-bag text-gold text-lg"></i>
+                <h3 class="font-serif text-2xl font-bold text-white">Sipariş Sepeti</h3>
+            </div>
+            <button type="button" id="close-cart-btn" aria-label="Sepeti Kapat" class="p-2 rounded-xl bg-obsidian hover:bg-anthraciteLight text-stone-300 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div id="cart-footer-panel" class="hidden p-5 border-t border-white/10 bg-obsidian/95 space-y-4">
+            <div>
+                <label class="block text-xs uppercase tracking-wider text-stone-300 font-semibold mb-2">Ödeme Yöntemi</label>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="cart-payment" value="Kapıda Nakit" checked class="sr-only peer">
+                        <div class="py-2.5 px-2 rounded-xl text-center font-semibold bg-anthracite text-stone-300 border border-white/10 peer-checked:bg-emeraldDeep peer-checked:text-white peer-checked:border-emerald-400/50 transition-all">
+                            Kapıda Nakit
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="cart-payment" value="Kapıda Kart / POS" class="sr-only peer">
+                        <div class="py-2.5 px-2 rounded-xl text-center font-semibold bg-anthracite text-stone-300 border border-white/10 peer-checked:bg-emeraldDeep peer-checked:text-white peer-checked:border-emerald-400/50 transition-all">
+                            Kapıda Kart / POS
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="cart-payment" value="Havale / EFT" class="sr-only peer">
+                        <div class="py-2.5 px-2 rounded-xl text-center font-semibold bg-anthracite text-stone-300 border border-white/10 peer-checked:bg-emeraldDeep peer-checked:text-white peer-checked:border-emerald-400/50 transition-all">
+                            Havale / EFT
+                        </div>
+                    </label>
                 </div>
-                <button type="button" id="close-cart-btn" aria-label="Sepeti Kapat" class="w-9 h-9 rounded-full bg-obsidian hover:bg-surface text-gray-300 hover:text-gold flex items-center justify-center">
-                    <i class="fas fa-times"></i>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="cart-customer-name" placeholder="Ad Soyad" class="px-3.5 py-2.5 rounded-xl bg-anthracite border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-gold">
+                <input type="tel" id="cart-customer-phone" placeholder="Telefon" class="px-3.5 py-2.5 rounded-xl bg-anthracite border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-gold">
+            </div>
+
+            <div>
+                <input type="text" id="cart-address-note" placeholder="Teslimat adresi veya sipariş notu..." class="w-full px-3.5 py-2.5 rounded-xl bg-anthracite border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Toplam Tutar</span>
+                <span id="cart-total-price" class="font-serif text-2xl font-bold text-goldLight">0 TL</span>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button type="button" id="clear-cart-btn" class="px-4 py-3 rounded-full bg-anthracite hover:bg-anthraciteLight border border-white/10 text-xs font-semibold text-stone-300 transition-colors">
+                    Temizle
+                </button>
+                <button type="button" id="send-whatsapp-order-btn" class="flex-1 py-3 px-4 rounded-full bg-gold hover:bg-goldLight text-obsidian font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center">
+                    <i class="fab fa-whatsapp mr-2 text-base"></i>WhatsApp ile Sipariş Gönder
                 </button>
             </div>
+        </div>
+    </aside>
 
-            <!-- Ürün Listesi -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
-                <!-- JS ile doldurulur -->
-            </div>
-
-            <!-- Alt Ödeme Tercihi ve WhatsApp Gönderim -->
-            <div class="p-5 bg-obsidian border-t border-white/10 space-y-4">
-                <div class="flex items-center justify-between text-base font-bold text-white">
-                    <span>Toplam Tutar</span>
-                    <span id="cart-total-price" class="text-xl text-gold">0 TL</span>
-                </div>
-
-                <div>
-                    <label for="payment-method" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Ödeme Tercihi</label>
-                    <select id="payment-method" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold">
-                        <option value="Kapıda Nakit">Kapıda Nakit</option>
-                        <option value="Kapıda Kart / POS">Kapıda Kart / POS</option>
-                        <option value="Havale / EFT">Havale / EFT</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="order-address-note" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Adres / Sipariş Notu (İsteğe Bağlı)</label>
-                    <input type="text" id="order-address-note" placeholder="Mahalle, sokak, kapı no veya not..." class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white placeholder-gray-500 text-xs sm:text-sm focus:outline-none focus:border-gold">
-                </div>
-
-                <p id="cart-empty-warning" class="hidden text-xs text-amber-300">Sepetinize en az bir ürün ekleyin.</p>
-
-                <button type="button" id="send-whatsapp-order-btn" class="w-full py-3.5 rounded-xl bg-emeraldRich hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border border-emerald-400/30 transition-colors flex items-center justify-center space-x-2">
-                    <i class="fab fa-whatsapp text-lg"></i>
-                    <span>WhatsApp ile Sipariş Gönder</span>
-                </button>
-            </div>
-        </aside>
+    <!-- Alt Bilgilendirme Bildirimi -->
+    <div id="toast-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-anthraciteLight border border-gold/40 text-xs sm:text-sm text-white shadow-2xl items-center space-x-2.5">
+        <i class="fas fa-check-circle text-gold"></i>
+        <span id="toast-message"></span>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        (function () {
             const WHATSAPP_PHONE = '905016610153';
+            const RESTAURANT_ADDRESS = 'Mahal Karma Kitchen, Namık Kemal, 01950 Ceyhan/Adana';
 
-            // 13 KATEGORİ
-            const categories = [
-                { id: 'all', label: 'Tümü' },
-                { id: 'mahal-special', label: 'Mahal Special' },
-                { id: 'mahal-bowllar', label: 'Mahal Bowllar' },
-                { id: 'mahal-tacos', label: "Mahal Taco's" },
-                { id: 'mahal-box', label: 'Mahal Box' },
-                { id: 'mahal-wraps', label: 'Mahal Wraps' },
-                { id: 'makarna-schnitzel', label: 'Makarna&Schnitzel' },
-                { id: 'makarna-izgara', label: 'Makarna&ızgara Tavuk' },
-                { id: 'kayseri-mutfagi', label: 'Kayseri Mutfağı' },
-                { id: 'mahal-burgers', label: 'Mahal Burgers' },
-                { id: 'makarnalar', label: 'Makarnalar' },
-                { id: 'yan-urunler', label: 'Yan Ürünler' },
-                { id: 'salatalar', label: 'Salatalar' },
-                { id: 'icecekler', label: 'İçecekler' }
-            ];
+            // Görseldeki (image_07498b.png) koyu zümrüt yeşili dairesel SVG logonun birebir üretimi
+            function buildMahalLogoSvg() {
+                return `
+                    <svg viewBox="0 0 240 240" class="w-full h-full block" role="img" aria-label="Mahal Karma Kitchen Logo">
+                        <circle cx="120" cy="120" r="118" fill="#123c28" />
+                        <circle cx="120" cy="120" r="112" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1.2" />
+                        <text x="120" y="96" text-anchor="middle" fill="#ffffff" font-family="'Cormorant Garamond', Georgia, serif" font-size="33" font-weight="700" letter-spacing="4.5">MAHAL</text>
+                        <text x="120" y="121" text-anchor="middle" fill="#f5f3ef" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="500" letter-spacing="3.8">Karma Kitchen</text>
+                        <!-- 5'li Minimalist Çatal-Çatal-Bıçak-Kaşık-Kaşık Silüeti -->
+                        <g fill="#ffffff">
+                            <!-- 1. Küçük Çatal -->
+                            <rect x="85.2" y="152" width="1.3" height="10" rx="0.65" />
+                            <rect x="87.8" y="152" width="1.3" height="10" rx="0.65" />
+                            <rect x="90.4" y="152" width="1.3" height="10" rx="0.65" />
+                            <path d="M85.2 161 Q88.45 164.5 91.7 161 L91.7 163 Q88.45 166 85.2 163 Z" />
+                            <rect x="87.6" y="163.5" width="1.7" height="22.5" rx="0.85" />
 
-            // MENÜ ÜRÜNLERİ (SAYISAL FİYAT + İSTEĞE BAĞLI ESKİ FİYAT)
-            const menuItems = [
-                // Mahal Special
-                { id: 'sp-1', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Dynamit Schnitzel', description: 'Dynamit Soslu ( acı , tatlı mayo ) Şinitzel , Tereyağlı Basmati Pirinç , Havuç Tarator , Mahal Özel Soslu Salata ile Servis Edilir', oldPrice: 545, price: 450 },
-                { id: 'sp-2', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Körili Schnitzel', description: 'Mahal Körili Şinitzel , Tereyağlı Basmati Pirinç , Havuç Tarator , Mahal Özel Soslu Salata ile Servis Edilir', oldPrice: 545, price: 450 },
-                { id: 'sp-3', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Sweet Chili Schnitzel', description: 'Mahal Sweet Chili Soslu Şinitzel , Tereyağlı Basmati Pirinç , Havuç Tarator , Mahal Özel Soslu Salata ile Servis Edilir', oldPrice: 545, price: 450 },
-                { id: 'sp-4', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Kekikli Tavuk', description: 'Mahal Kekikli Kremalı Tavuk , Tereyağlı Basmati Pirinç , Mahal Özel Soslu Salata ile Servis Edilir', oldPrice: 545, price: 450 },
-                { id: 'sp-5', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Körili Tavuk', description: 'Mahal Köri Soslu Tavuk ve Renkli Biberler , Basmati Pirinç Pilavı, Mahal Özel Salata', oldPrice: 545, price: 450 },
-                { id: 'sp-6', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Kekikli Kremalı Tavuk', description: 'Mahal Kekikli Kremalı Tavuk, Basmati Pirinç Pilavı , Mahal Özel Soslu Salata', oldPrice: 545, price: 450 },
-                { id: 'sp-7', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Kremalı Mantarlı Tavuk', description: 'Mahal Kremalı Mantarlı Tavuk , Basmati Pirinç Pilavı , Mahal Özel Salata', oldPrice: 545, price: 460 },
-                { id: 'sp-8', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahalden anne köftesi', description: 'El Yapımı Dört Adet Köfte, Tereyağlı Basmati Pirinç Pilavı, Havuç Tarator, Özel Mahal Soslu Salata', oldPrice: 690, price: 530 },
-                { id: 'sp-9', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Mahal Trüflü Mayonez Soslu Schnitzel', description: 'Basmati pirinç pilavı , patates kızartması, havuç tarator ve salata ile', oldPrice: 515, price: 455 },
-                { id: 'sp-10', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Barbekü Soslu Tavuk Tabağı', description: 'Tereyağlı basmati pirinç pilavı , renkli biberli barbekü soslu tavuk ve özel salata ile', oldPrice: 545, price: 450 },
-                { id: 'sp-11', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Chipotle Soslu Tavuk Schnitzel', description: 'tereyağlı basmati pirinç pilavı,patates kızartması,havuç tarator ve özel soslu salata ile', price: 545 },
-                { id: 'sp-12', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Belçika Barbekü Soslu Tavuk Schnitzel', description: 'tereyağlı basmati pirinç pilavı,patates kızartması,havuç tarator ve özel soslu salata', price: 590 },
-                { id: 'sp-13', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Ballı Hardal Soslu Schnitzel', description: 'tereyağlı basmati pirinç pilavı,patates kızartması,havuç tarator ve özel soslu salata ile', oldPrice: 545, price: 450 },
-                { id: 'sp-14', category: 'mahal-special', categoryLabel: 'Mahal Special', name: 'Kremalı Mantarlı Soslu Schnitzel', description: 'tereyağlı basmati pirinç pilavı,baharatlı patates kızartması,havuç tarator ve salata ile', price: 545 },
+                            <!-- 2. Büyük Çatal -->
+                            <rect x="99" y="145" width="1.5" height="14" rx="0.75" />
+                            <rect x="102" y="145" width="1.5" height="14" rx="0.75" />
+                            <rect x="105" y="145" width="1.5" height="14" rx="0.75" />
+                            <rect x="108" y="145" width="1.5" height="14" rx="0.75" />
+                            <path d="M99 158 Q104.25 163 109.5 158 L109.5 160.5 Q104.25 165 99 160.5 Z" />
+                            <rect x="103.2" y="161.5" width="2.1" height="24.5" rx="1.05" />
 
-                // Mahal Bowllar
-                { id: 'bw-1', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Mahal Izgara Tavuk Bowl', description: '200 gr ızgara tavuk, basmati pilav, cherry domates, salatalık, mısır, kornişon turşu, havuç tarator, coleslaw salatası', price: 670 },
-                { id: 'bw-2', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Mahal Köfte Bowl', description: '4 adet köfte, basmati pilav, salata, cherry domates, salatalık, mısır, lolorosso, coleslaw salatası', price: 770 },
-                { id: 'bw-3', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Mahal Kekikli Tavuk Bowl', description: '200 gr kekikli tavuk, basmati pilav, salatalık, cherry domates, mısır, lolorosso, kornişon turşu, coleslaw salatası', price: 670 },
-                { id: 'bw-4', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Mahal Crispy Chicken Bowl', description: '200 gr chicken tender, basmati pilav, cherry domates, salatalık, mısır, lollo rosso, kornişon turşu, coleslaw salatası', price: 650 },
-                { id: 'bw-5', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Krema Mantarlı Tavuk Bowl', description: '200 gr. krema mantar soslu tavuk, basmati pilav, salatalık, cherry domates, mısır, kornişon turşu, coleslaw salatası', price: 650 },
-                { id: 'bw-6', category: 'mahal-bowllar', categoryLabel: 'Mahal Bowllar', name: 'Ton Balıklı Bowl', description: '80 gr ton balığı, basmati pilav, cherry domates, kırmızı kapya biber, salatalık, mısır, kornişon turşu, coleslaw salatası', price: 590 },
+                            <!-- 3. Bıçak -->
+                            <path d="M118.5 144 C122.8 147.5 123 157 121.6 164 L118.5 164 Z" />
+                            <rect x="118.5" y="163" width="2.3" height="23" rx="1.15" />
 
-                // Mahal Taco's
-                { id: 'tc-1', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Big Mac Taco', description: '', price: 710 },
-                { id: 'tc-2', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Mahal Crispy Chicken Taco', description: 'Chicken tender, cheddar sos, dynamite sos, iceberg', price: 612 },
-                { id: 'tc-3', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Mahal Creamy Mushroom Taco', description: 'Krema mantar soslu tavuk, mozzarella, mısır', price: 602 },
-                { id: 'tc-4', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Mahal Curry Taco', description: '', price: 600 },
-                { id: 'tc-5', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Mahal Bbq Taco', description: '', price: 602 },
-                { id: 'tc-6', category: 'mahal-tacos', categoryLabel: "Mahal Taco's", name: 'Mahal Street Taco', description: 'mahal usulü sotelenmiş tavuk, tablacı salatası, 3 adet soğan halkası ve patates kızartması ile', price: 590 },
+                            <!-- 4. Büyük Kaşık -->
+                            <ellipse cx="135.5" cy="153.5" rx="5.2" ry="8.5" />
+                            <rect x="134.4" y="161" width="2.2" height="25" rx="1.1" />
 
-                // Mahal Box
-                { id: 'bx-1', category: 'mahal-box', categoryLabel: 'Mahal Box', name: 'Mahal Trio Box', description: 'Mac&cheese, patates kızartması, schnitzel, dynamite sos', price: 590 },
-                { id: 'bx-2', category: 'mahal-box', categoryLabel: 'Mahal Box', name: 'Mahal Crispy Chicken Box', description: '150 gr patates kızartması, 4 adet soğan halkası, crispy chicken, dynamite sos', price: 600 },
-                { id: 'bx-3', category: 'mahal-box', categoryLabel: 'Mahal Box', name: 'Mahal Quattro Box', description: 'Tavuk schnitzel, mac & cheese, patates kızartması, dynamite sos, çıtır soğan, coleslaw salatası', price: 670 },
+                            <!-- 5. Küçük Kaşık -->
+                            <ellipse cx="150.5" cy="157.5" rx="3.8" ry="6.2" />
+                            <rect x="149.6" y="163" width="1.8" height="23" rx="0.9" />
+                        </g>
+                    </svg>
+                `;
+            }
 
-                // Mahal Wraps
-                { id: 'wr-1', category: 'mahal-wraps', categoryLabel: 'Mahal Wraps', name: 'Mahal Köfte Wrap', description: '4 adet köfte, cheddar peyniri, mevsim salatası, burger turşusu ve patates kızartması ile', price: 600 },
-                { id: 'wr-2', category: 'mahal-wraps', categoryLabel: 'Mahal Wraps', name: 'Mahal Chicken Wrap', description: 'Yeşil biber, mantar, krema, soya sosu, cheddar peyniri', price: 560 },
-                { id: 'wr-3', category: 'mahal-wraps', categoryLabel: 'Mahal Wraps', name: 'Mahal Chicken Crispy Wrap', description: 'Coleslaw, mevsim salata, çıtır tavuk, cheddar peyniri', price: 560 },
-
-                // Makarna&Schnitzel
-                { id: 'ms-1', category: 'makarna-schnitzel', categoryLabel: 'Makarna&Schnitzel', name: 'Körili Makarna&Şnitzel', description: '', price: 600 },
-                { id: 'ms-2', category: 'makarna-schnitzel', categoryLabel: 'Makarna&Schnitzel', name: 'Kremalı Mantarlı Makarna&Schnitzel', description: '', price: 620 },
-                { id: 'ms-3', category: 'makarna-schnitzel', categoryLabel: 'Makarna&Schnitzel', name: 'Kremalı Makarna&Schnitzel', description: '', price: 600 },
-                { id: 'ms-4', category: 'makarna-schnitzel', categoryLabel: 'Makarna&Schnitzel', name: 'Pesto Soslu Penne&Şnitzel', description: '', price: 600 },
-                { id: 'ms-5', category: 'makarna-schnitzel', categoryLabel: 'Makarna&Schnitzel', name: 'Penne Arrabbiata&Schnitzel', description: '', price: 600 },
-
-                // Makarna&ızgara Tavuk
-                { id: 'mi-1', category: 'makarna-izgara', categoryLabel: 'Makarna&ızgara Tavuk', name: 'Krema Mantarlı Makarna&Izgara Tavuk', description: 'Krema mantar soslu penne makarna üzeri mahal usulü ızgara tavuk', price: 620 },
-                { id: 'mi-2', category: 'makarna-izgara', categoryLabel: 'Makarna&ızgara Tavuk', name: 'Körili Makarna&Izgara Tavuk', description: 'Körili penne makarna üzeri mahal usulü ızgara tavuk', price: 600 },
-                { id: 'mi-3', category: 'makarna-izgara', categoryLabel: 'Makarna&ızgara Tavuk', name: 'Kremalı Makarna&Izgara Tavuk', description: 'Krema soslu penne makarna, şnitzel ve yanında salata ile servis edilir', price: 600 },
-
-                // Kayseri Mutfağı
-                { id: 'km-1', category: 'kayseri-mutfagi', categoryLabel: 'Kayseri Mutfağı', name: 'Kayseri Mantısı', description: 'El yapımı Kayseri Mantısı , Yoğurt , Sos ve Baharatlarla Servis Edilir', price: 620 },
-                { id: 'km-2', category: 'kayseri-mutfagi', categoryLabel: 'Kayseri Mutfağı', name: 'Çıtır Mantı', description: 'Kızarmış El Yapımı Kayseri Mantısı , Yoğurt ve Sos ile Servis Edilir', price: 620 },
-
-                // Mahal Burgers
-                { id: 'bg-1', category: 'mahal-burgers', categoryLabel: 'Mahal Burgers', name: 'Dynamite Chicken Burger', description: 'Çıtır tavuk, cheddar peyniri,marul,domates,dynamite sos', price: 534 },
-                { id: 'bg-2', category: 'mahal-burgers', categoryLabel: 'Mahal Burgers', name: 'Truffle Burger', description: 'Çıtır tavuk, cheddar, marul,salatalık turşusu, trüflü mayonez sos', price: 545 },
-                { id: 'bg-3', category: 'mahal-burgers', categoryLabel: 'Mahal Burgers', name: 'Sweet Chicken Burger', description: 'çıtır tavuk,cheddar peyniri,sweet chilli sos,domates,marul,soğan turşusu ve patates kızartması', price: 534 },
-                { id: 'bg-4', category: 'mahal-burgers', categoryLabel: 'Mahal Burgers', name: 'Honey Mustard Chicken Burger', description: 'çıtır tavuk,cheddar peyniri,ballı hardal sos,domates,marul,soğan turşusu ve patates kızartması', price: 534 },
-                { id: 'bg-5', category: 'mahal-burgers', categoryLabel: 'Mahal Burgers', name: 'Chipotle Chicken Burger', description: 'çıtır tavuk,cheddar peyniri,chipotle sos,domates,marul ve patates kızartması ile', price: 534 },
-
-                // Makarnalar
-                { id: 'mk-1', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Köri Soslu Makarna', description: 'Mantar, krema, köri sos, parmesan peyniri', price: 475 },
-                { id: 'mk-2', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Köri Soslu Tavuklu Makarna', description: 'Tavuk, mantar, krema, köri, parmesan peyniri', price: 520 },
-                { id: 'mk-3', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Fettuccine Alfredo', description: 'Tavuk, mantar, krema, parmesan peyniri', price: 480 },
-                { id: 'mk-4', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Pesto Soslu Penne', description: 'Pesto sos, krema, parmesan peyniri', price: 440 },
-                { id: 'mk-5', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Pesto Soslu Fettuccine', description: 'Pesto sos, krema, parmesan peyniri', price: 480 },
-                { id: 'mk-6', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Penne Arrabbiata', description: 'Arrabbiata sos, tuz, karabiber, acı sos', price: 410 },
-                { id: 'mk-7', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Kremalı Makarna', description: 'krema,baharatlar,penne makarna', price: 490 },
-                { id: 'mk-8', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Kremalı Tavuklu Makarna', description: 'krema,tavuk,baharatlar ve penne makarna', price: 535 },
-                { id: 'mk-9', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Köri Soslu Fettuccine', description: 'köri sos,krema,tavuk,mantar ve fettuccine', price: 410 },
-                { id: 'mk-10', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Ton Balıklı Makarna', description: 'ton balığı,zeytin,mısır,krema ve penne makarna', price: 480 },
-                { id: 'mk-11', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Kremalı Makarna - Klasik', description: 'krema,baharatlar ve penne makarna', price: 430 },
-                { id: 'mk-12', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Kremalı Tavuklu Makarna - Klasik', description: 'krema,tavuk,baharatlar ve penne makarna', price: 490 },
-                { id: 'mk-13', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Yoğurtlu Makarna', description: 'yoğurt,baharatlar', price: 385 },
-                { id: 'mk-14', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Yoğurtlu Kıymalı Makarna', description: 'yoğurt,kıyma,penne makarna', price: 495 },
-                { id: 'mk-15', category: 'makarnalar', categoryLabel: 'Makarnalar', name: 'Köri Soslu Fettuccine - Özel', description: 'köri sos,krema,mantar,tavuk', price: 485 },
-
-                // Yan Ürünler
-                { id: 'yn-1', category: 'yan-urunler', categoryLabel: 'Yan Ürünler', name: 'Patates Kızartması', description: '300 gr.', price: 234 },
-                { id: 'yn-2', category: 'yan-urunler', categoryLabel: 'Yan Ürünler', name: 'Tavuk Nugget(10 adet)', description: '', price: 220 },
-                { id: 'yn-3', category: 'yan-urunler', categoryLabel: 'Yan Ürünler', name: 'Tavuk Nugget(20 adet)', description: '', price: 340 },
-                { id: 'yn-4', category: 'yan-urunler', categoryLabel: 'Yan Ürünler', name: 'Soğan Halkası(12 adet)', description: '', price: 220 },
-                { id: 'yn-5', category: 'yan-urunler', categoryLabel: 'Yan Ürünler', name: 'Elma Dilim Patates Kızartması', description: '', price: 220 },
-
-                // Salatalar
-                { id: 'sl-1', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Akdeniz Salata', description: 'Iceberg marul, salatalık, domates, havuç, beyaz peynir, limon, siyah zeytin, nar ekşisi, zeytinyağı', price: 500 },
-                { id: 'sl-2', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Mevsim Salata', description: 'Iceberg marul, salatalık, domates, havuç, siyah zeytin, mısır, limon, nar ekşisi, zeytinyağı', price: 500 },
-                { id: 'sl-3', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Tulum Cevizli Salata', description: 'Iceberg marul, ceviz, tulum peyniri, kuru üzüm, mısır, cherry domates, limon, nar ekşisi, zeytinyağı', price: 550 },
-                { id: 'sl-4', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Izgara Tavuklu Salata', description: 'Iceberg marul, salatalık, domates, havuç, ızgara tavuk, limon, nar ekşisi, siyah zeytin, mısır, lollo rosso, zeytinyağı', price: 600 },
-                { id: 'sl-5', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Ton Balıklı Salata', description: 'Iceberg marul, salatalık, domates, havuç, ton balığı, ceviz, siyah zeytin limon, nar ekşisi, zeytinyağı', price: 590 },
-                { id: 'sl-6', category: 'salatalar', categoryLabel: 'Salatalar', name: 'Izgara Hellim Salata', description: 'Izgara hellim peyniri, iceberg marul, salatalık, cherry domates, mısır', price: 590 },
-
-                // İçecekler
-                { id: 'ic-1', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Coca Cola Zero Sugar (33 cl)', description: '', price: 120 },
-                { id: 'ic-2', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Coca Cola (33 cl)', description: '', price: 120 },
-                { id: 'ic-3', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Fanta (33 cl)', description: '', price: 120 },
-                { id: 'ic-4', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Sprite (33 cl)', description: '', price: 120 },
-                { id: 'ic-5', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Soda (20 cl.)', description: '', oldPrice: 67, price: 60 },
-                { id: 'ic-6', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Su (50 cl)', description: '', price: 46 },
-                { id: 'ic-7', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Fuse Tea (33 cl)', description: '', price: 120 },
-                { id: 'ic-8', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Sütaş Ayran (30 cl.)', description: '', price: 90 },
-                { id: 'ic-9', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Uludağ Premium Su (400 ml)', description: '', price: 50 },
-                { id: 'ic-10', category: 'icecekler', categoryLabel: 'İçecekler', name: 'Uludağ Sade Maden Suyu (250 ml)', description: '', price: 60 }
+            // Eksiksiz 13 Kategori ve Menü Ürünleri
+            const MENU_CATEGORIES = [
+                {
+                    id: 'mahal-special',
+                    name: 'Mahal Special',
+                    items: [
+                        { name: 'Mahal Dynamit Schinitzel', price: 450, oldPrice: 545, desc: 'Dynamit Soslu (acı, tatlı mayo) Şinitzel, Tereyağlı Basmati Pirinç, Havuç Tarator, Mahal Özel Soslu Salata ile Servis Edilir' },
+                        { name: 'Mahal Körili Schinitzel', price: 450, oldPrice: 545, desc: 'Mahal Körili Şinitzel, Tereyağlı Basmati Pirinç, Havuç Tarator, Mahal Özel Soslu Salata ile Servis Edilir' },
+                        { name: 'Mahal Sweet Chili Schinitzel', price: 450, oldPrice: 545, desc: 'Mahal Sweet Chili Soslu Şinitzel, Tereyağlı Basmati Pirinç, Havuç Tarator, Mahal Özel Soslu Salata ile Servis Edilir' },
+                        { name: 'Mahal Kekikli Tavuk', price: 450, oldPrice: 545, desc: 'Mahal Kekikli Kremalı Tavuk, Tereyağlı Basmati Pirinç, Mahal Özel Soslu Salata ile Servis Edilir' },
+                        { name: 'Mahal Körili Tavuk', price: 450, oldPrice: 545, desc: 'Mahal Köri Soslu Tavuk ve Renkli Biberler, Basmati Pirinç Pilavı, Mahal Özel Salata' },
+                        { name: 'Mahal Kekikli Kremalı Tavuk', price: 450, oldPrice: 545, desc: 'Mahal Kekikli Kremalı Tavuk, Basmati Pirinç Pilavı, Mahal Özel Soslu Salata' },
+                        { name: 'Mahal Kremalı Mantarlı Tavuk', price: 460, oldPrice: 545, desc: 'Mahal Kremalı Mantarlı Tavuk, Basmati Pirinç Pilavı, Mahal Özel Salata' },
+                        { name: 'Mahalden anne köftesi', price: 530, oldPrice: 690, desc: 'El Yapımı Dört Adet Köfte, Tereyağlı Basmati Pirinç Pilavı, Havuç Tarator, Özel Mahal Soslu Salata' },
+                        { name: 'Mahal Trüflü Mayonez Soslu Schnitzel', price: 455, oldPrice: 515, desc: 'Basmati pirinç pilavı, patates kızartması, havuç tarator ve salata ile' },
+                        { name: 'Barbekü Soslu Tavuk Tabağı', price: 450, oldPrice: 545, desc: 'Tereyağlı basmati pirinç pilavı, renkli biberli barbekü soslu tavuk ve özel salata ile' },
+                        { name: 'Chipotle Soslu Tavuk Schnitzel', price: 545, oldPrice: null, desc: 'tereyağlı basmati pirinç pilavı, patates kızartması, havuç tarator ve özel soslu salata ile' },
+                        { name: 'Belçika Barbekü Soslu Tavuk Schnitzel', price: 590, oldPrice: null, desc: 'tereyağlı basmati pirinç pilavı, patates kızartması, havuç tarator ve özel soslu salata' },
+                        { name: 'Ballı Hardal Soslu Schnitzel', price: 450, oldPrice: 545, desc: 'tereyağlı basmati pirinç pilavı, patates kızartması, havuç tarator ve özel soslu salata ile' },
+                        { name: 'Barbekü Soslu Tavuk Tabağı (2)', price: 450, oldPrice: 545, desc: 'tereyağlı basmati pirinç pilavı, renkli biberli barbekü soslu tavuk ve özel salata ile' },
+                        { name: 'Kremalı Mantarlı Soslu Schnitzel', price: 545, oldPrice: null, desc: 'tereyağlı basmati pirinç pilavı, baharatlı patates kızartması, havuç tarator ve salata ile' }
+                    ]
+                },
+                {
+                    id: 'mahal-bowllar',
+                    name: 'Mahal Bowllar',
+                    items: [
+                        { name: 'Mahal Izgara Tavuk Bowl', price: 670, oldPrice: null, desc: '200 gr ızgara tavuk, basmati pilav, cherry domates, salatalık, mısır, kornişon turşu, havuç tarator, coleslaw salatası' },
+                        { name: 'Mahal Köfte Bowl', price: 770, oldPrice: null, desc: '4 adet köfte, basmati pilav, salata, cherry domates, salatalık, mısır, lolorosso, coleslaw salatası' },
+                        { name: 'Mahal Kekikli Tavuk Bowl', price: 670, oldPrice: null, desc: '200 gr kekikli tavuk, basmati pilav, salatalık, cherry domates, mısır, lolorosso, kornişon turşu, coleslaw salatası' },
+                        { name: 'Mahal Crispy Chicken Bowl', price: 650, oldPrice: null, desc: '200 gr chicken tender, basmati pilav, cherry domates, salatalık, mısır, lollo rosso, kornişon turşu, coleslaw salatası' },
+                        { name: 'Krema Mantarlı Tavuk Bowl', price: 650, oldPrice: null, desc: '200 gr. krema mantar soslu tavuk, basmati pilav, salatalık, cherry domates, mısır, kornişon turşu, coleslaw salatası' },
+                        { name: 'Ton Balıklı Bowl', price: 590, oldPrice: null, desc: '80 gr ton balığı, basmati pilav, cherry domates, kırmızı kapya biber, salatalık, mısır, kornişon turşu, coleslaw salatası' }
+                    ]
+                },
+                {
+                    id: 'mahal-tacos',
+                    name: "Mahal Taco's",
+                    items: [
+                        { name: 'Big Mac Taco', price: 710, oldPrice: null, desc: 'Özel soslu taco, patates kızartması ve soğan halkası ile servis edilir' },
+                        { name: 'Mahal Crispy Chicken Taco', price: 612, oldPrice: null, desc: 'Chicken tender, cheddar sos, dynamite sos, iceberg' },
+                        { name: 'Mahal Creamy Mushroom Taco', price: 602, oldPrice: null, desc: 'Krema mantar soslu tavuk, mozzarella, mısır' },
+                        { name: 'Mahal Curry Taco', price: 600, oldPrice: null, desc: 'Köri soslu özel taco, patates kızartması ve soğan halkası ile' },
+                        { name: 'Mahal Bbq Taco', price: 602, oldPrice: null, desc: 'Barbekü soslu özel taco lezzeti' },
+                        { name: 'Mahal Street Taco', price: 590, oldPrice: null, desc: 'mahal usulü sotelenmiş tavuk, tablacı salatası, 3 adet soğan halkası ve patates kızartması ile' }
+                    ]
+                },
+                {
+                    id: 'mahal-box',
+                    name: 'Mahal Box',
+                    items: [
+                        { name: 'Mahal Trio Box', price: 590, oldPrice: null, desc: 'Mac&cheese, patates kızartması, schnitzel, dynamite sos' },
+                        { name: 'Mahal Crispy Chicken Box', price: 600, oldPrice: null, desc: '150 gr patates kızartması, 4 adet soğan halkası, crispy chicken, dynamite sos' },
+                        { name: 'Mahal Quattro Box', price: 670, oldPrice: null, desc: 'Tavuk schnitzel, mac & cheese, patates kızartması, dynamite sos, çıtır soğan, coleslaw salatası' }
+                    ]
+                },
+                {
+                    id: 'mahal-wraps',
+                    name: 'Mahal Wraps',
+                    items: [
+                        { name: 'Mahal Köfte Wrap', price: 600, oldPrice: null, desc: '4 adet köfte, cheddar peyniri, mevsim salatası, burger turşusu ve patates kızartması ile' },
+                        { name: 'Mahal Chicken Wrap', price: 560, oldPrice: null, desc: 'Yeşil biber, mantar, krema, soya sosu, cheddar peyniri' },
+                        { name: 'Mahal Chicken Crispy Wrap', price: 560, oldPrice: null, desc: 'Coleslaw, mevsim salata, çıtır tavuk, cheddar peyniri' }
+                    ]
+                },
+                {
+                    id: 'makarna-schnitzel',
+                    name: 'Makarna&Schnitzel',
+                    items: [
+                        { name: 'Körili Makarna&Şnitzel', price: 600, oldPrice: null, desc: 'Körili soslu penne makarna ve çıtır tavuk şnitzel' },
+                        { name: 'Kremalı Mantarlı Makarna&Schnitzel', price: 620, oldPrice: null, desc: 'Kremalı mantarlı makarna ve çıtır tavuk şnitzel' },
+                        { name: 'Kremalı Makarna&Schnitzel', price: 600, oldPrice: null, desc: 'Kremalı makarna ve çıtır tavuk şnitzel' },
+                        { name: 'Pesto Soslu Penne&Şnitzel', price: 600, oldPrice: null, desc: 'Pesto soslu penne makarna ve çıtır tavuk şnitzel' },
+                        { name: 'Penne Arrabbiata&Schnitzel', price: 600, oldPrice: null, desc: 'Penne Arrabbiata makarna ve çıtır tavuk şnitzel' }
+                    ]
+                },
+                {
+                    id: 'makarna-izgara-tavuk',
+                    name: 'Makarna&Izgara Tavuk',
+                    items: [
+                        { name: 'Krema Mantarlı Makarna&Izgara Tavuk', price: 620, oldPrice: null, desc: 'Krema mantar soslu penne makarna üzeri mahal usulü ızgara tavuk' },
+                        { name: 'Körili Makarna&Izgara Tavuk', price: 600, oldPrice: null, desc: 'Körili penne makarna üzeri mahal usulü ızgara tavuk' },
+                        { name: 'Kremalı Makarna&Izgara Tavuk', price: 600, oldPrice: null, desc: 'Krema soslu penne makarna, ızgara tavuk ve yanında salata ile servis edilir' }
+                    ]
+                },
+                {
+                    id: 'kayseri-mutfagi',
+                    name: 'Kayseri Mutfağı',
+                    items: [
+                        { name: 'Kayseri Mantısı', price: 620, oldPrice: null, desc: 'El yapımı Kayseri Mantısı, Yoğurt, Sos ve Baharatlarla Servis Edilir' },
+                        { name: 'Çıtır Mantı', price: 620, oldPrice: null, desc: 'Kızarmış El Yapımı Kayseri Mantısı, Yoğurt ve Sos ile Servis Edilir' }
+                    ]
+                },
+                {
+                    id: 'mahal-burgers',
+                    name: 'Mahal Burgers',
+                    items: [
+                        { name: 'Dynamite Chicken Burger', price: 534, oldPrice: null, desc: 'Çıtır tavuk, cheddar peyniri, marul, domates, dynamite sos' },
+                        { name: 'Truffle Burger', price: 545, oldPrice: null, desc: 'Çıtır tavuk, cheddar, marul, salatalık turşusu, trüflü mayonez sos' },
+                        { name: 'Sweet Chicken Burger', price: 534, oldPrice: null, desc: 'çıtır tavuk, cheddar peyniri, sweet chilli sos, domates, marul, soğan turşusu ve patates kızartması' },
+                        { name: 'Honey Mustard Chicken Burger', price: 534, oldPrice: null, desc: 'çıtır tavuk, cheddar peyniri, ballı hardal sos, domates, marul, soğan turşusu ve patates kızartması' },
+                        { name: 'Chipotle Chicken Burger', price: 534, oldPrice: null, desc: 'çıtır tavuk, cheddar peyniri, chipotle sos, domates, marul ve patates kızartması ile' }
+                    ]
+                },
+                {
+                    id: 'makarnalar',
+                    name: 'Makarnalar',
+                    items: [
+                        { name: 'Köri Soslu Makarna', price: 475, oldPrice: null, desc: 'Mantar, krema, köri sos, parmesan peyniri' },
+                        { name: 'Köri Soslu Tavuklu Makarna', price: 520, oldPrice: null, desc: 'Tavuk, mantar, krema, köri, parmesan peyniri' },
+                        { name: 'Fettuccine Alfredo', price: 480, oldPrice: null, desc: 'Tavuk, mantar, krema, parmesan peyniri' },
+                        { name: 'Pesto Soslu Penne', price: 440, oldPrice: null, desc: 'Pesto sos, krema, parmesan peyniri' },
+                        { name: 'Pesto Soslu Fettuccine', price: 480, oldPrice: null, desc: 'Pesto sos, krema, parmesan peyniri' },
+                        { name: 'Penne Arrabbiata', price: 410, oldPrice: null, desc: 'Arrabbiata sos, tuz, karabiber, acı sos' },
+                        { name: 'Kremalı Makarna', price: 490, oldPrice: null, desc: 'krema, baharatlar, penne makarna' },
+                        { name: 'Kremalı Tavuklu Makarna', price: 535, oldPrice: null, desc: 'krema, tavuk, baharatlar ve penne makarna' },
+                        { name: 'Köri Soslu Fettuccine', price: 410, oldPrice: null, desc: 'köri sos, krema, tavuk, mantar ve fettuccine' },
+                        { name: 'Ton Balıklı Makarna', price: 480, oldPrice: null, desc: 'ton balığı, zeytin, mısır, krema ve penne makarna' },
+                        { name: 'Yoğurtlu Makarna', price: 385, oldPrice: null, desc: 'yoğurt, baharatlar' },
+                        { name: 'Yoğurtlu Kıymalı Makarna', price: 495, oldPrice: null, desc: 'yoğurt, kıyma, penne makarna' },
+                        { name: 'Köri Soslu Fettuccine Özel', price: 485, oldPrice: null, desc: 'köri sos, krema, mantar, tavuk' }
+                    ]
+                },
+                {
+                    id: 'yan-urunler',
+                    name: 'Yan Ürünler',
+                    items: [
+                        { name: 'Patates Kızartması', price: 234, oldPrice: null, desc: '300 gr.' },
+                        { name: 'Tavuk Nugget (10 adet)', price: 220, oldPrice: null, desc: '10 adet çıtır tavuk nugget' },
+                        { name: 'Tavuk Nugget (20 adet)', price: 340, oldPrice: null, desc: '20 adet çıtır tavuk nugget' },
+                        { name: 'Soğan Halkası (12 adet)', price: 220, oldPrice: null, desc: '12 adet çıtır soğan halkası' },
+                        { name: 'Elma Dilim Patates Kızartması', price: 220, oldPrice: null, desc: 'Baharatlı elma dilim patates kızartması' }
+                    ]
+                },
+                {
+                    id: 'salatalar',
+                    name: 'Salatalar',
+                    items: [
+                        { name: 'Akdeniz Salata', price: 500, oldPrice: null, desc: 'Iceberg marul, salatalık, domates, havuç, beyaz peynir, limon, siyah zeytin, nar ekşisi, zeytinyağı' },
+                        { name: 'Mevsim Salata', price: 500, oldPrice: null, desc: 'Iceberg marul, salatalık, domates, havuç, siyah zeytin, mısır, limon, nar ekşisi, zeytinyağı' },
+                        { name: 'Tulum Cevizli Salata', price: 550, oldPrice: null, desc: 'Iceberg marul, ceviz, tulum peyniri, kuru üzüm, mısır, cherry domates, limon, nar ekşisi, zeytinyağı' },
+                        { name: 'Izgara Tavuklu Salata', price: 600, oldPrice: null, desc: 'Iceberg marul, salatalık, domates, havuç, ızgara tavuk, limon, nar ekşisi, siyah zeytin, mısır, lollo rosso, zeytinyağı' },
+                        { name: 'Ton Balıklı Salata', price: 590, oldPrice: null, desc: 'Iceberg marul, salatalık, domates, havuç, ton balığı, ceviz, siyah zeytin limon, nar ekşisi, zeytinyağı' },
+                        { name: 'Izgara Hellim Salata', price: 590, oldPrice: null, desc: 'Izgara hellim peyniri, iceberg marul, salatalık, cherry domates, mısır' }
+                    ]
+                },
+                {
+                    id: 'icecekler',
+                    name: 'İçecekler',
+                    items: [
+                        { name: 'Coca Cola Zero Sugar (33 cl)', price: 120, oldPrice: null, desc: '33 cl soğuk kutu içecek' },
+                        { name: 'Coca Cola (33 cl)', price: 120, oldPrice: null, desc: '33 cl soğuk kutu içecek' },
+                        { name: 'Fanta (33 cl)', price: 120, oldPrice: null, desc: '33 cl soğuk kutu içecek' },
+                        { name: 'Sprite (33 cl)', price: 120, oldPrice: null, desc: '33 cl soğuk kutu içecek' },
+                        { name: 'Soda (20 cl.)', price: 60, oldPrice: 67, desc: '20 cl cam şişe soda' },
+                        { name: 'Su (50 cl)', price: 46, oldPrice: null, desc: '50 cl pet şişe su' },
+                        { name: 'Fuse Tea (33 cl)', price: 120, oldPrice: null, desc: '33 cl soğuk çay' },
+                        { name: 'Sütaş Ayran (30 cl.)', price: 90, oldPrice: null, desc: '30 cl ayran' },
+                        { name: 'Uludağ Premium Su (400 ml)', price: 50, oldPrice: null, desc: '400 ml cam şişe su' },
+                        { name: 'Uludağ Sade Maden Suyu (250 ml)', price: 60, oldPrice: null, desc: '250 ml cam şişe sade maden suyu' }
+                    ]
+                }
             ];
 
             let activeCategory = 'all';
             let searchQuery = '';
-            let cart = []; // { id, name, price, qty }
+            let cart = [];
+            let toastTimer = null;
 
-            const tabsContainer = document.getElementById('category-tabs');
-            const menuGrid = document.getElementById('menu-items-grid');
-            const activeCategoryTitle = document.getElementById('active-category-title');
-            const visibleItemsCount = document.getElementById('visible-items-count');
-            const noResultsBox = document.getElementById('menu-no-results');
-            const searchInput = document.getElementById('menu-search-input');
-            const searchClearBtn = document.getElementById('menu-search-clear');
-            const resetAllBtn = document.getElementById('reset-all-filters');
+            function formatTL(amount) {
+                return `${Number(amount).toLocaleString('tr-TR')} TL`;
+            }
 
-            const cartBackdrop = document.getElementById('cart-backdrop');
-            const openCartBtn = document.getElementById('open-cart-btn');
-            const openCartInlineBtn = document.getElementById('open-cart-inline-btn');
-            const closeCartBtn = document.getElementById('close-cart-btn');
-            const cartItemsContainer = document.getElementById('cart-items-container');
-            const cartTotalPriceEl = document.getElementById('cart-total-price');
-            const cartCountBadge = document.getElementById('cart-count-badge');
-            const inlineCartCount = document.getElementById('inline-cart-count');
-            const cartEmptyWarning = document.getElementById('cart-empty-warning');
-            const sendWhatsappOrderBtn = document.getElementById('send-whatsapp-order-btn');
+            function showToast(text) {
+                const banner = document.getElementById('toast-banner');
+                const msg = document.getElementById('toast-message');
+                if (!banner || !msg) return;
+                msg.textContent = text;
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    banner.classList.add('hidden');
+                    banner.classList.remove('flex');
+                }, 2500);
+            }
 
-            function renderTabs() {
-                tabsContainer.innerHTML = '';
-                categories.forEach(cat => {
-                    const count = cat.id === 'all'
-                        ? menuItems.length
-                        : menuItems.filter(item => item.category === cat.id).length;
-
-                    const isSelected = activeCategory === cat.id;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = isSelected
-                        ? 'px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gold text-obsidian shadow-[0_0_16px_rgba(197,160,89,0.35)] transition-all flex items-center gap-1.5'
-                        : 'px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-obsidian hover:bg-surface text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all flex items-center gap-1.5';
-
-                    btn.innerHTML = `
-                        <span>${cat.label}</span>
-                        <span class="text-[11px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-obsidian/20 text-obsidian font-bold' : 'bg-charcoal text-gray-400'}">${count}</span>
-                    `;
-
-                    btn.addEventListener('click', () => {
-                        activeCategory = cat.id;
-                        renderTabs();
-                        renderMenu();
-                    });
-
-                    tabsContainer.appendChild(btn);
+            function injectLogos() {
+                const logoSvg = buildMahalLogoSvg();
+                document.querySelectorAll('[data-mahal-logo]').forEach((el) => {
+                    el.innerHTML = logoSvg;
                 });
             }
 
-            function renderMenu() {
-                const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
-                const filtered = menuItems.filter(item => {
-                    const catMatch = activeCategory === 'all' || item.category === activeCategory;
-                    const qMatch = !q ||
-                        item.name.toLocaleLowerCase('tr-TR').includes(q) ||
-                        item.description.toLocaleLowerCase('tr-TR').includes(q) ||
-                        item.categoryLabel.toLocaleLowerCase('tr-TR').includes(q);
-                    return catMatch && qMatch;
+            function renderCategoryFilterButtons() {
+                const container = document.getElementById('category-buttons');
+                if (!container) return;
+
+                const totalProducts = MENU_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+                const isAll = activeCategory === 'all';
+
+                const allBtn = `
+                    <button type="button" data-cat="all" class="cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                        isAll
+                            ? 'bg-gold text-obsidian shadow-md'
+                            : 'bg-anthracite text-stone-300 border border-white/10 hover:border-gold/50'
+                    }">
+                        Tümü (${totalProducts})
+                    </button>
+                `;
+
+                const catBtns = MENU_CATEGORIES.map((cat) => {
+                    const active = activeCategory === cat.id;
+                    return `
+                        <button type="button" data-cat="${cat.id}" class="cat-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                            active
+                                ? 'bg-gold text-obsidian shadow-md'
+                                : 'bg-anthracite text-stone-300 border border-white/10 hover:border-gold/50'
+                        }">
+                            ${cat.name} (${cat.items.length})
+                        </button>
+                    `;
+                }).join('');
+
+                container.innerHTML = allBtn + catBtns;
+
+                container.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        activeCategory = btn.getAttribute('data-cat') || 'all';
+                        renderCategoryFilterButtons();
+                        renderMenuGrid();
+                    });
+                });
+            }
+
+            function renderMenuGrid() {
+                const gridContainer = document.getElementById('menu-categories-container');
+                const emptyState = document.getElementById('menu-empty-state');
+                const activeCatLabel = document.getElementById('active-category-text');
+                const visibleCountEl = document.getElementById('visible-items-count');
+                if (!gridContainer) return;
+
+                const q = searchQuery.trim().toLowerCase();
+                let totalVisible = 0;
+                let html = '';
+
+                MENU_CATEGORIES.forEach((cat) => {
+                    if (activeCategory !== 'all' && activeCategory !== cat.id) return;
+
+                    const matchingItems = cat.items.filter((item) => {
+                        if (!q) return true;
+                        return (
+                            item.name.toLowerCase().includes(q) ||
+                            item.desc.toLowerCase().includes(q) ||
+                            cat.name.toLowerCase().includes(q)
+                        );
+                    });
+
+                    if (matchingItems.length === 0) return;
+                    totalVisible += matchingItems.length;
+
+                    const cards = matchingItems.map((item) => {
+                        const itemToken = encodeURIComponent(`${cat.id}:::${item.name}`);
+                        const priceHtml = item.oldPrice
+                            ? `<span class="text-xs line-through text-stone-500 mr-2">${formatTL(item.oldPrice)}</span><span class="text-base sm:text-lg font-bold text-goldLight">${formatTL(item.price)}</span>`
+                            : `<span class="text-base sm:text-lg font-bold text-goldLight">${formatTL(item.price)}</span>`;
+
+                        return `
+                            <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-gold/40 transition-all">
+                                <div class="space-y-2">
+                                    <div class="flex items-start justify-between gap-2.5">
+                                        <h4 class="font-serif text-xl font-bold text-white leading-snug">${item.name}</h4>
+                                        <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-emeraldDeep/80 border border-emerald-400/25 text-[11px] font-medium text-emerald-200">${cat.name}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-stone-300/90 leading-relaxed">${item.desc}</p>
+                                </div>
+
+                                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                                    <div>${priceHtml}</div>
+                                    <button type="button" data-add-token="${itemToken}" class="add-to-cart-btn px-4 py-2 rounded-full bg-emeraldDeep hover:bg-gold text-xs font-bold text-white hover:text-obsidian border border-emerald-400/30 hover:border-gold transition-all inline-flex items-center">
+                                        <i class="fas fa-plus mr-1.5"></i>Sepete Ekle
+                                    </button>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+
+                    html += `
+                        <div class="space-y-4">
+                            <div class="flex items-baseline justify-between border-b border-white/10 pb-2.5">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${cat.name}</h3>
+                                <span class="text-xs font-semibold text-gold">${matchingItems.length} Ürün</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                ${cards}
+                            </div>
+                        </div>
+                    `;
                 });
 
-                const currentTab = categories.find(c => c.id === activeCategory);
-                activeCategoryTitle.textContent = q
-                    ? `"${searchQuery.trim()}" Arama Sonuçları`
-                    : (currentTab ? currentTab.label : 'Tüm Ürünler');
-                visibleItemsCount.textContent = `${filtered.length} Ürün`;
+                gridContainer.innerHTML = html;
 
-                menuGrid.innerHTML = '';
+                const foundCat = MENU_CATEGORIES.find((c) => c.id === activeCategory);
+                if (activeCatLabel) activeCatLabel.textContent = foundCat ? foundCat.name : 'Tümü';
+                if (visibleCountEl) visibleCountEl.textContent = String(totalVisible);
 
-                if (filtered.length === 0) {
-                    menuGrid.classList.add('hidden');
-                    noResultsBox.classList.remove('hidden');
-                    return;
+                if (totalVisible === 0) {
+                    gridContainer.classList.add('hidden');
+                    if (emptyState) emptyState.classList.remove('hidden');
+                } else {
+                    gridContainer.classList.remove('hidden');
+                    if (emptyState) emptyState.classList.add('hidden');
                 }
 
-                menuGrid.classList.remove('hidden');
-                noResultsBox.classList.add('hidden');
-
-                filtered.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'bg-obsidian rounded-2xl p-5 border border-white/10 hover:border-gold/45 transition-all flex flex-col justify-between';
-
-                    const priceHtml = item.oldPrice
-                        ? `<div class="flex items-baseline gap-2">
-                               <span class="text-xs text-gray-500 line-through">${item.oldPrice} TL</span>
-                               <span class="text-lg font-bold text-gold">${item.price} TL</span>
-                           </div>`
-                        : `<span class="text-lg font-bold text-gold">${item.price} TL</span>`;
-
-                    const discountTag = item.oldPrice
-                        ? `<span class="px-2 py-0.5 rounded-full bg-emeraldLogo text-emerald-200 border border-emerald-400/30 text-[10px] font-semibold">İndirimli</span>`
-                        : '';
-
-                    const descHtml = item.description
-                        ? `<p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed mt-2">${item.description}</p>`
-                        : `<p class="text-xs text-gray-500 italic mt-2">Mahal Karma Kitchen sunumu</p>`;
-
-                    card.innerHTML = `
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="text-[11px] font-medium text-emerald-300/90 uppercase tracking-wider">${item.categoryLabel}</span>
-                                ${discountTag}
-                            </div>
-                            <h4 class="font-serif text-xl font-bold text-white leading-snug">${item.name}</h4>
-                            ${descHtml}
-                        </div>
-                        <div class="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
-                            ${priceHtml}
-                            <button type="button" data-add-id="${item.id}" class="add-to-cart-btn px-3.5 py-2 rounded-xl bg-charcoal hover:bg-gold text-gray-100 hover:text-obsidian border border-white/10 hover:border-gold text-xs font-semibold transition-colors shrink-0">
-                                <i class="fas fa-plus mr-1"></i> Sepete Ekle
-                            </button>
-                        </div>
-                    `;
-
-                    menuGrid.appendChild(card);
-                });
-
-                document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                gridContainer.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
                     btn.addEventListener('click', () => {
-                        const id = btn.getAttribute('data-add-id');
-                        addToCart(id);
+                        const decoded = decodeURIComponent(btn.getAttribute('data-add-token') || '');
+                        const [catId, itemName] = decoded.split(':::');
+                        const catObj = MENU_CATEGORIES.find((c) => c.id === catId);
+                        const itemObj = catObj ? catObj.items.find((i) => i.name === itemName) : null;
+                        if (catObj && itemObj) {
+                            addToCart(itemObj, catObj.name);
+                        }
                     });
                 });
             }
 
-            function addToCart(itemId) {
-                const found = menuItems.find(m => m.id === itemId);
-                if (!found) return;
-
-                cartEmptyWarning.classList.add('hidden');
-                const existing = cart.find(c => c.id === itemId);
+            function addToCart(item, categoryName) {
+                const key = `${categoryName}:::${item.name}`;
+                const existing = cart.find((c) => c.key === key);
                 if (existing) {
                     existing.qty += 1;
                 } else {
-                    cart.push({ id: found.id, name: found.name, price: found.price, qty: 1 });
+                    cart.push({
+                        key,
+                        name: item.name,
+                        category: categoryName,
+                        price: item.price,
+                        qty: 1
+                    });
                 }
-                updateCartUI();
+                renderCart();
+                showToast(`${item.name} sepete eklendi.`);
             }
 
-            function changeQty(itemId, delta) {
-                const idx = cart.findIndex(c => c.id === itemId);
+            function changeCartQty(key, delta) {
+                const idx = cart.findIndex((c) => c.key === key);
                 if (idx === -1) return;
                 cart[idx].qty += delta;
                 if (cart[idx].qty <= 0) {
                     cart.splice(idx, 1);
                 }
-                updateCartUI();
+                renderCart();
             }
 
-            function updateCartUI() {
-                const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            function removeCartItem(key) {
+                cart = cart.filter((c) => c.key !== key);
+                renderCart();
+            }
 
-                cartCountBadge.textContent = totalQty;
-                inlineCartCount.textContent = totalQty;
-                cartTotalPriceEl.textContent = `${totalPrice} TL`;
+            function renderCart() {
+                const badge = document.getElementById('cart-count-badge');
+                const itemsContainer = document.getElementById('cart-items-container');
+                const footerPanel = document.getElementById('cart-footer-panel');
+                const totalPriceEl = document.getElementById('cart-total-price');
+
+                const count = cart.reduce((sum, item) => sum + item.qty, 0);
+                const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+                if (badge) badge.textContent = String(count);
+                if (totalPriceEl) totalPriceEl.textContent = formatTL(total);
+
+                if (!itemsContainer) return;
 
                 if (cart.length === 0) {
-                    cartItemsContainer.innerHTML = `
-                        <div class="text-center py-12 text-gray-400">
-                            <i class="fas fa-shopping-bag text-3xl text-gold/40 mb-3"></i>
-                            <p class="text-sm font-medium text-gray-300">Sepetiniz şu an boş</p>
-                            <p class="text-xs text-gray-500 mt-1">Menüden ürün ekleyerek WhatsApp siparişi oluşturabilirsiniz.</p>
+                    itemsContainer.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4 space-y-3">
+                            <div class="w-14 h-14 rounded-full bg-obsidian border border-gold/30 flex items-center justify-center text-gold text-xl">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <p class="font-serif text-2xl font-bold text-white">Sepetiniz Henüz Boş</p>
+                            <p class="text-xs sm:text-sm text-stone-400">Menüden beğendiğiniz lezzetleri sepete ekleyip WhatsApp üzerinden sipariş verebilirsiniz.</p>
                         </div>
                     `;
+                    if (footerPanel) footerPanel.classList.add('hidden');
                     return;
                 }
 
-                cartItemsContainer.innerHTML = '';
-                cart.forEach(item => {
-                    const row = document.createElement('div');
-                    row.className = 'p-3.5 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between gap-3';
-                    row.innerHTML = `
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-white truncate">${item.name}</p>
-                            <p class="text-xs text-gold font-medium mt-0.5">${item.price * item.qty} TL <span class="text-gray-500">(${item.price} TL/ad)</span></p>
+                if (footerPanel) footerPanel.classList.remove('hidden');
+
+                itemsContainer.innerHTML = cart.map((entry) => `
+                    <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-bold text-white truncate">${entry.name}</p>
+                            <p class="text-[11px] text-stone-400">${entry.category} • ${formatTL(entry.price)}</p>
+                            <p class="text-xs font-semibold text-goldLight mt-1">Ara Toplam: ${formatTL(entry.price * entry.qty)}</p>
                         </div>
-                        <div class="flex items-center space-x-2 shrink-0">
-                            <button type="button" data-dec="${item.id}" aria-label="Adet Azalt" class="qty-dec w-7 h-7 rounded-lg bg-charcoal hover:bg-surface text-gray-200 border border-white/10 text-xs font-bold">-</button>
-                            <span class="text-sm font-bold text-white w-5 text-center">${item.qty}</span>
-                            <button type="button" data-inc="${item.id}" aria-label="Adet Artır" class="qty-inc w-7 h-7 rounded-lg bg-charcoal hover:bg-surface text-gold border border-white/10 text-xs font-bold">+</button>
+                        <div class="flex items-center space-x-1.5 shrink-0">
+                            <button type="button" data-qty-key="${encodeURIComponent(entry.key)}" data-qty-delta="-1" aria-label="Azalt" class="cart-qty-btn w-7 h-7 rounded-lg bg-anthraciteLight hover:bg-emeraldDeep text-xs font-bold text-white">-</button>
+                            <span class="w-6 text-center text-xs font-bold text-white">${entry.qty}</span>
+                            <button type="button" data-qty-key="${encodeURIComponent(entry.key)}" data-qty-delta="1" aria-label="Artır" class="cart-qty-btn w-7 h-7 rounded-lg bg-anthraciteLight hover:bg-emeraldDeep text-xs font-bold text-white">+</button>
+                            <button type="button" data-del-key="${encodeURIComponent(entry.key)}" aria-label="Sil" class="cart-del-btn w-7 h-7 rounded-lg bg-red-950/70 hover:bg-red-900 text-xs text-red-300 ml-1">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
                         </div>
-                    `;
-                    cartItemsContainer.appendChild(row);
+                    </div>
+                `).join('');
+
+                itemsContainer.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const key = decodeURIComponent(btn.getAttribute('data-qty-key') || '');
+                        const delta = Number(btn.getAttribute('data-qty-delta') || 0);
+                        changeCartQty(key, delta);
+                    });
                 });
 
-                cartItemsContainer.querySelectorAll('.qty-dec').forEach(btn => {
-                    btn.addEventListener('click', () => changeQty(btn.getAttribute('data-dec'), -1));
-                });
-                cartItemsContainer.querySelectorAll('.qty-inc').forEach(btn => {
-                    btn.addEventListener('click', () => changeQty(btn.getAttribute('data-inc'), 1));
+                itemsContainer.querySelectorAll('.cart-del-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const key = decodeURIComponent(btn.getAttribute('data-del-key') || '');
+                        removeCartItem(key);
+                    });
                 });
             }
 
-            // Sepet Aç / Kapa
-            function openCart() {
-                cartBackdrop.classList.remove('hidden');
+            function initializeSite() {
+                injectLogos();
+
+                const yearSpan = document.getElementById('footer-year');
+                if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+
+                // Mobil Menü Kontrolü
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileDrawer = document.getElementById('mobile-drawer');
+                const mobileIcon = document.getElementById('mobile-menu-icon');
+                if (mobileBtn && mobileDrawer) {
+                    mobileBtn.addEventListener('click', () => {
+                        const isHidden = mobileDrawer.classList.toggle('hidden');
+                        if (mobileIcon) {
+                            mobileIcon.className = isHidden ? 'fas fa-bars text-base' : 'fas fa-times text-base';
+                        }
+                    });
+                    mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                        link.addEventListener('click', () => {
+                            mobileDrawer.classList.add('hidden');
+                            if (mobileIcon) mobileIcon.className = 'fas fa-bars text-base';
+                        });
+                    });
+                }
+
+                // Canlı Arama ve Filtre Sıfırlama
+                const searchInput = document.getElementById('menu-search-input');
+                const clearSearchBtn = document.getElementById('clear-search-btn');
+                const resetFiltersBtn = document.getElementById('reset-filters-btn');
+                const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        searchQuery = e.target.value || '';
+                        if (clearSearchBtn) {
+                            clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+                        }
+                        renderMenuGrid();
+                    });
+                }
+
+                function clearAllMenuFilters() {
+                    activeCategory = 'all';
+                    searchQuery = '';
+                    if (searchInput) searchInput.value = '';
+                    if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+                    renderCategoryFilterButtons();
+                    renderMenuGrid();
+                }
+
+                if (clearSearchBtn) clearSearchBtn.addEventListener('click', clearAllMenuFilters);
+                if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', clearAllMenuFilters);
+                if (emptyResetBtn) emptyResetBtn.addEventListener('click', clearAllMenuFilters);
+
+                // Sepet Çekmecesi Aç/Kapat ve WhatsApp Sipariş Gönderimi
+                const openCartBtn = document.getElementById('open-cart-btn');
+                const closeCartBtn = document.getElementById('close-cart-btn');
+                const backdrop = document.getElementById('cart-backdrop');
+                const drawer = document.getElementById('cart-drawer');
+                const clearCartBtn = document.getElementById('clear-cart-btn');
+                const sendOrderBtn = document.getElementById('send-whatsapp-order-btn');
+
+                function openCartDrawer() {
+                    if (backdrop) backdrop.classList.remove('hidden');
+                    if (drawer) drawer.classList.remove('translate-x-full');
+                }
+
+                function closeCartDrawer() {
+                    if (backdrop) backdrop.classList.add('hidden');
+                    if (drawer) drawer.classList.add('translate-x-full');
+                }
+
+                if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
+                if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+                if (backdrop) backdrop.addEventListener('click', closeCartDrawer);
+
+                if (clearCartBtn) {
+                    clearCartBtn.addEventListener('click', () => {
+                        cart = [];
+                        renderCart();
+                        showToast('Sepet temizlendi.');
+                    });
+                }
+
+                if (sendOrderBtn) {
+                    sendOrderBtn.addEventListener('click', () => {
+                        if (cart.length === 0) return;
+
+                        const customerName = (document.getElementById('cart-customer-name')?.value || '').trim();
+                        const customerPhone = (document.getElementById('cart-customer-phone')?.value || '').trim();
+                        const addressNote = (document.getElementById('cart-address-note')?.value || '').trim();
+                        const paymentInput = document.querySelector('input[name="cart-payment"]:checked');
+                        const paymentMethod = paymentInput ? paymentInput.value : 'Kapıda Nakit';
+                        const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+                        const lines = [
+                            'Merhaba Mahal Karma Kitchen, sipariş vermek istiyorum:',
+                            ''
+                        ];
+
+                        cart.forEach((item) => {
+                            lines.push(`• ${item.qty}x ${item.name} (${formatTL(item.price * item.qty)})`);
+                        });
+
+                        lines.push('');
+                        lines.push(`Toplam Tutar: ${formatTL(totalAmount)}`);
+                        lines.push(`Ödeme Yöntemi: ${paymentMethod}`);
+                        if (customerName) lines.push(`Ad Soyad: ${customerName}`);
+                        if (customerPhone) lines.push(`Telefon: ${customerPhone}`);
+                        if (addressNote) lines.push(`Adres / Not: ${addressNote}`);
+                        lines.push(`Şube: ${RESTAURANT_ADDRESS}`);
+
+                        const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+                        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                    });
+                }
+
+                // Masa Rezervasyon Formu -> Doğrudan WhatsApp'a Yönlendirme
+                const resDateInput = document.getElementById('res-date');
+                const todayIso = new Date().toISOString().split('T')[0];
+                if (resDateInput) {
+                    resDateInput.setAttribute('min', todayIso);
+                    if (!resDateInput.value) resDateInput.value = todayIso;
+                }
+
+                const reservationForm = document.getElementById('reservation-form');
+                const successCard = document.getElementById('reservation-success-card');
+                const confirmSummary = document.getElementById('reservation-confirm-summary');
+                const messagePreview = document.getElementById('reservation-message-preview');
+                const reopenLink = document.getElementById('reopen-wa-reservation-link');
+                const resetResBtn = document.getElementById('reset-reservation-form-btn');
+                const errorAlert = document.getElementById('reservation-error-alert');
+                const errorMessage = document.getElementById('reservation-error-message');
+
+                if (reservationForm) {
+                    reservationForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (errorAlert) errorAlert.classList.add('hidden');
+
+                        const fullName = (document.getElementById('res-fullname')?.value || '').trim();
+                        const phone = (document.getElementById('res-phone')?.value || '').trim();
+                        const dateStr = document.getElementById('res-date')?.value || '';
+                        const timeStr = document.getElementById('res-time')?.value || '';
+                        const guestsStr = document.getElementById('res-guests')?.value || '2 Kişi';
+                        const notesStr = (document.getElementById('res-notes')?.value || '').trim();
+
+                        if (!fullName || !phone || !dateStr || !timeStr) {
+                            if (errorMessage) errorMessage.textContent = 'Lütfen Ad Soyad, Telefon, Tarih ve Saat alanlarını eksiksiz doldurun.';
+                            if (errorAlert) errorAlert.classList.remove('hidden');
+                            return;
+                        }
+
+                        const formattedDate = new Date(`${dateStr}T12:00:00`).toLocaleDateString('tr-TR', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+
+                        const msgLines = [
+                            'Merhaba Mahal Karma Kitchen, masa rezervasyonu yapmak istiyorum:',
+                            '',
+                            `• Ad Soyad: ${fullName}`,
+                            `• Telefon: ${phone}`,
+                            `• Tarih: ${formattedDate}`,
+                            `• Saat: ${timeStr}`,
+                            `• Kişi Sayısı: ${guestsStr}`
+                        ];
+                        if (notesStr) {
+                            msgLines.push(`• Not: ${notesStr}`);
+                        }
+
+                        const finalMsg = msgLines.join('\n');
+                        const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(finalMsg)}`;
+                        window.open(waLink, '_blank', 'noopener,noreferrer');
+
+                        if (reopenLink) reopenLink.setAttribute('href', waLink);
+                        if (messagePreview) messagePreview.textContent = finalMsg;
+                        if (confirmSummary) {
+                            confirmSummary.innerHTML = `Sayın <strong>${fullName}</strong>, <strong>${formattedDate}</strong> saat <strong>${timeStr}</strong> için <strong>${guestsStr}</strong> kişilik rezervasyon mesajınız <strong>0501 661 01 53</strong> WhatsApp hattına yönlendirildi.`;
+                        }
+
+                        reservationForm.classList.add('hidden');
+                        if (successCard) successCard.classList.remove('hidden');
+                    });
+                }
+
+                if (resetResBtn && reservationForm && successCard) {
+                    resetResBtn.addEventListener('click', () => {
+                        reservationForm.reset();
+                        if (resDateInput) resDateInput.value = todayIso;
+                        successCard.classList.add('hidden');
+                        reservationForm.classList.remove('hidden');
+                    });
+                }
+
+                // Sayfa açılır açılmaz tüm kategorileri ve ürünleri anında render et
+                renderCategoryFilterButtons();
+                renderMenuGrid();
+                renderCart();
             }
-            function closeCart() {
-                cartBackdrop.classList.add('hidden');
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeSite);
+            } else {
+                initializeSite();
             }
-
-            openCartBtn.addEventListener('click', openCart);
-            openCartInlineBtn.addEventListener('click', openCart);
-            closeCartBtn.addEventListener('click', closeCart);
-            cartBackdrop.addEventListener('click', (e) => {
-                if (e.target === cartBackdrop) closeCart();
-            });
-
-            // WhatsApp Sipariş Gönderimi
-            sendWhatsappOrderBtn.addEventListener('click', () => {
-                if (cart.length === 0) {
-                    cartEmptyWarning.classList.remove('hidden');
-                    return;
-                }
-
-                const payment = document.getElementById('payment-method').value;
-                const note = document.getElementById('order-address-note').value.trim();
-                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-                const lines = [
-                    'Merhaba Mahal Karma Kitchen, sipariş vermek istiyorum:',
-                    ''
-                ];
-                cart.forEach(item => {
-                    lines.push(`• ${item.qty}x ${item.name} — ${item.price * item.qty} TL`);
-                });
-                lines.push('');
-                lines.push(`Toplam Tutar: ${totalPrice} TL`);
-                lines.push(`Ödeme Tercihi: ${payment}`);
-                if (note) {
-                    lines.push(`Adres / Not: ${note}`);
-                }
-
-                const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
-                window.open(url, '_blank', 'noopener,noreferrer');
-            });
-
-            // Arama & Filtre Sıfırlama
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                searchClearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
-                renderMenu();
-            });
-
-            searchClearBtn.addEventListener('click', () => {
-                searchQuery = '';
-                searchInput.value = '';
-                searchClearBtn.classList.add('hidden');
-                renderMenu();
-            });
-
-            resetAllBtn.addEventListener('click', () => {
-                activeCategory = 'all';
-                searchQuery = '';
-                searchInput.value = '';
-                searchClearBtn.classList.add('hidden');
-                renderTabs();
-                renderMenu();
-            });
-
-            // Mobil Menü
-            const mobileToggle = document.getElementById('mobile-menu-toggle');
-            const mobileDrawer = document.getElementById('mobile-nav-drawer');
-            mobileToggle.addEventListener('click', () => {
-                mobileDrawer.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-nav-link').forEach(link => {
-                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
-            });
-
-            // Masa Rezervasyon Formu
-            const dateInput = document.getElementById('guest-date');
-            const todayStr = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', todayStr);
-            dateInput.value = todayStr;
-
-            const resForm = document.getElementById('table-reservation-form');
-            const resConfirmCard = document.getElementById('res-confirmation-card');
-            const resConfirmText = document.getElementById('res-confirmation-text');
-            const resErrorBox = document.getElementById('res-error-box');
-            const resErrorMsg = document.getElementById('res-error-msg');
-            const resResetBtn = document.getElementById('res-reset-btn');
-
-            resForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                resErrorBox.classList.add('hidden');
-
-                const name = document.getElementById('guest-name').value.trim();
-                const phone = document.getElementById('guest-phone').value.trim();
-                const dateVal = document.getElementById('guest-date').value;
-                const timeVal = document.getElementById('guest-time').value;
-                const countVal = document.getElementById('guest-count').value;
-                const noteVal = document.getElementById('guest-note').value.trim();
-
-                if (!name || !phone || !dateVal || !timeVal) {
-                    resErrorMsg.textContent = 'Lütfen Ad Soyad, Telefon, Tarih ve Saat alanlarını doldurun.';
-                    resErrorBox.classList.remove('hidden');
-                    return;
-                }
-
-                const formattedDate = new Date(dateVal).toLocaleDateString('tr-TR', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-
-                resConfirmText.innerHTML = `Sayın <strong>${name}</strong>, <strong>${formattedDate}</strong> günü saat <strong>${timeVal}</strong> için <strong>${countVal}</strong> kişilik rezervasyon talebiniz kaydedildi (${phone}).${noteVal ? ` Not: "${noteVal}"` : ''}`;
-                resForm.classList.add('hidden');
-                resConfirmCard.classList.remove('hidden');
-            });
-
-            resResetBtn.addEventListener('click', () => {
-                resForm.reset();
-                dateInput.value = todayStr;
-                resConfirmCard.classList.add('hidden');
-                resForm.classList.remove('hidden');
-            });
-
-            renderTabs();
-            renderMenu();
-            updateCartUI();
-        });
+        })();
     </script>
 </body>
 </html>
